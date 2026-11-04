@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Add every new case study / blog post URL here (trailing slash). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://edocedoc.github.io/dev-portfolio/</loc>
+    <lastmod>2026-11-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://edocedoc.github.io/dev-portfolio/assets/og-image.jpg</image:loc></image:image>
+    <image:image><image:loc>https://edocedoc.github.io/dev-portfolio/assets/work/workspace-master.webp</image:loc></image:image>
+    <image:image><image:loc>https://edocedoc.github.io/dev-portfolio/assets/work/eventidey.webp</image:loc></image:image>
+    <image:image><image:loc>https://edocedoc.github.io/dev-portfolio/assets/work/daily-forge.webp</image:loc></image:image>
+    <image:image><image:loc>https://edocedoc.github.io/dev-portfolio/assets/work/forgehub.webp</image:loc></image:image>
+  </url>
+
+  <!-- Case studies -->
+  <url><loc>https://edocedoc.github.io/dev-portfolio/case-studies/</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url>
+    <loc>https://edocedoc.github.io/dev-portfolio/case-studies/zgnal-forge/</loc><lastmod>2026-11-04</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://edocedoc.github.io/dev-portfolio/assets/work/zgnal-forge.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://edocedoc.github.io/dev-portfolio/case-studies/ai-sdlc/</loc><lastmod>2026-11-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://edocedoc.github.io/dev-portfolio/case-studies/clinical-ai-assistant/</loc><lastmod>2026-11-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://edocedoc.github.io/dev-portfolio/case-studies/semantic-search/</loc><lastmod>2026-11-04</lastmod><priority>0.8</priority></url>
+
+  <!-- Blog -->
+  <url><loc>https://edocedoc.github.io/dev-portfolio/blog/</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://edocedoc.github.io/dev-portfolio/blog/spec-driven-ai-development/</loc><lastmod>2026-11-04</lastmod><priority>0.7</priority></url>
+
+  <url><loc>https://edocedoc.github.io/dev-portfolio/llms.txt</loc><lastmod>2026-11-04</lastmod><priority>0.4</priority></url>
+</urlset>

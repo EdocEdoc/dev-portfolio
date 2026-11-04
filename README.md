@@ -1,113 +1,67 @@
-# Vince Aaron Genodipa - Developer Portfolio
+# Vince Aaron Genodipa — Portfolio
 
-<!-- ![Portfolio Banner](/api/placeholder/1200/300) -->
+Personal site for Vince Aaron Genodipa, a software engineer who builds AI systems
+(agent orchestration, semantic search, grounded assistants, governed AI SDLC) and the
+iOS, Android and web products they live in.
 
-## 📋 Overview
+Live: https://edocedoc.github.io/dev-portfolio/
 
-This is the personal developer portfolio for Vince Aaron Genodipa, a Software Engineer specializing in mobile and web development. The portfolio showcases skills, experience, and projects in a modern, responsive design inspired by the Vite.dev aesthetic.
+## Stack
 
-## ✨ Features
+Plain static site with no build step. GitHub Pages deploys it from `main` via
+`.github/workflows/static.yml`.
 
-- **Responsive Design**: Optimized for all device sizes
-- **Modern UI**: Clean interface with gradient accents and animations
-- **Dark Theme**: Easy on the eyes with carefully selected color palette
-- **Interactive Elements**: Hover states and smooth transitions
-- **Comprehensive Sections**:
-  - Professional summary
-  - Work experience
-  - Notable projects
-  - Skills & technologies
-  - Education & awards
-  - Contact information
+- `index.html`: all content is in the HTML, so crawlers and AI engines can read it. Includes JSON-LD (Person, ProfilePage, ItemList, FAQPage), Open Graph and Twitter tags.
+- `styles.css`: design tokens live on `:root` (one accent: `--accent`).
+- `js/main.js`: dependency-free. Handles:
+  - the asset preloader
+  - scroll reveals, tilt and magnetic buttons
+  - the interactive case-study demos: SDLC pipeline, chat replay and vector space
+- `js/scene.js`: the hero WebGL "agent swarm" (Three.js `0.160.0`, pinned via import map from jsDelivr). It falls back to a static gradient when WebGL or the CDN is unavailable.
+- `llms.txt`, `robots.txt`, `sitemap.xml`: SEO and generative-engine (GEO) discovery.
+- `404.html`: GitHub Pages not-found page.
 
-## 🚀 Live Demo
-
-Visit the live portfolio at: [https://vince-aaron.dev](https://edocedoc.github.io/dev-portfolio/)
-
-## 🛠️ Technologies Used
-
-- HTML5
-- CSS3 (with custom variables and gradients)
-- Responsive design principles
-- SVG icons
-
-## 🧰 Project Structure
+## Case studies & blog (no CMS — add by hand)
 
 ```
-portfolio/
-├── index.html              # Main portfolio page
-├── assets/
-│   ├── css/
-│   │   └── style.css       # Main stylesheet
-│   ├── js/
-│   │   └── main.js         # JavaScript functionality
-│   └── img/                # Images and icons
-├── docs/                   # Documentation
-└── LICENSE                 # MIT License
+case-studies/index.html            listing page
+case-studies/<slug>/index.html     one folder per case study
+blog/index.html                    post list
+blog/<slug>/index.html             one folder per post
+_templates/case-study.html         copy this for a new case study
+_templates/blog-post.html          copy this for a new post
 ```
 
-## 🔧 Setup and Installation
+To add a case study or post:
 
-1. **Clone the repository**
+1. Copy the template into a new folder, e.g. `case-studies/my-project/index.html`, and replace every `TODO`. Delete the `noindex` robots tag.
+2. **Case study:** add a card to `case-studies/index.html`, plus its JSON-LD `ItemList`. Optionally add it to the "All case studies" block on the home page. Then update the prev/next pager links on neighbouring pages.
+3. **Blog post:** add a `.post-row` to `blog/index.html`, newest first, plus a `BlogPosting` entry in its JSON-LD.
+4. Add the URL to `sitemap.xml` and `llms.txt`.
 
-   ```bash
-   git clone https://github.com/vincegenodipa/portfolio.git
-   ```
+Always link folders with a trailing slash (`case-studies/my-project/`). The interactive demos (`data-chat`, `data-sdlc`, `data-vec`) work on any page that loads `js/main.js`.
 
-2. **Navigate to the project directory**
+## Preloader
 
-   ```bash
-   cd portfolio
-   ```
+The preloader waits for real work to finish: web fonts, every `img[data-preload]`, and
+the WebGL scene's first frame (`scene:ready` event). A 9-second safety cap keeps it
+from hanging. Add `data-preload` to any new image that should be ready before reveal.
 
-3. **Open the project**
+## Local preview
 
-   - Open `index.html` in your browser to view the portfolio locally.
-   - Alternatively, set up a local development server:
+```bash
+npx http-server .   # or: python -m http.server 8000
+```
 
-     ```bash
-     # Using Python
-     python -m http.server 8000
+Open the printed URL. ES modules don't run from `file://`.
 
-     # Using Node.js (with http-server installed)
-     npx http-server
-     ```
+## Editing content
 
-## 🔄 Development
+- **Products and case studies:** edit the sections in `index.html`. Keep the matching JSON-LD `ItemList` / `FAQPage` entries and `llms.txt` in sync.
+- **SDLC stages:** edit the `STAGES` array in `js/main.js`.
+- **Screenshots:** live in `assets/work/` as 1200–1600px WebP.
+- **Custom domain:** update the canonical, `og:*`, JSON-LD, `sitemap.xml` and `robots.txt` URLs (search for `edocedoc.github.io`).
 
-To modify this portfolio for your own use:
+## License
 
-1. Update personal information in `index.html`
-2. Customize colors in the CSS `:root` variables
-3. Replace placeholder images with your own
-4. Update project descriptions and experience details
-
-## 📱 Mobile Optimization
-
-The portfolio is fully responsive with these breakpoints:
-
-- Desktop: 1200px and above
-- Tablet: 768px to 1199px
-- Mobile: 767px and below
-
-## 🔮 Future Enhancements
-
-- Blog section for tech articles
-- Dark/Light theme toggle
-- Project filtering capability
-- Integration with GitHub API to show latest repositories
-- Contact form with validation
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 📞 Contact
-
-Vince Aaron Genodipa  
-Email: vagenodipa@gmail.com  
-Phone: +63 977 337 8316
-
----
-
-Made with ❤️ by Vince Aaron Genodipa
+MIT. See [LICENSE.txt](LICENSE.txt).

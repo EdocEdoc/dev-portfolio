@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Spec-Driven AI SDLC: Jira Ticket to Governed Release | Case Study · Vince Aaron Genodipa</title>
+    <meta
+      name="description"
+      content="Case study: a spec-driven AI SDLC of 15 Claude skills, 9 stages and 3 human approval gates that takes a Jira ticket to a governed release, with ADRs, STRIDE-lite threat models, tested code, enforced observability and evidence-backed QC."
+    />
+    <meta name="author" content="Vince Aaron Genodipa" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#08080a" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://edocedoc.github.io/dev-portfolio/case-studies/ai-sdlc/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vince Aaron Genodipa" />
+    <meta property="og:title" content="Spec-driven AI SDLC: Jira ticket → governed release (case study)" />
+    <meta property="og:description" content="15 Claude skills, 9 stages, 3 human approval gates. Release is blocked until every artifact exists." />
+    <meta property="og:url" content="https://edocedoc.github.io/dev-portfolio/case-studies/ai-sdlc/" />
+    <meta property="og:image" content="https://edocedoc.github.io/dev-portfolio/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../js/main.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "Spec-driven AI SDLC: from Jira ticket to governed release",
+            "description": "A spec-driven AI SDLC of 15 Claude skills, 9 stages and 3 human approval gates. Release is blocked until every required artifact exists.",
+            "image": "https://edocedoc.github.io/dev-portfolio/assets/og-image.jpg",
+            "datePublished": "2026-11-03",
+            "dateModified": "2026-11-03",
+            "author": { "@type": "Person", "@id": "https://edocedoc.github.io/dev-portfolio/#person", "name": "Vince Aaron Genodipa", "url": "https://edocedoc.github.io/dev-portfolio/" },
+            "mainEntityOfPage": "https://edocedoc.github.io/dev-portfolio/case-studies/ai-sdlc/",
+            "about": ["Spec-driven development", "AI-assisted software development", "Claude Code skills", "Software governance"]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://edocedoc.github.io/dev-portfolio/" },
+              { "@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://edocedoc.github.io/dev-portfolio/case-studies/" },
+              { "@type": "ListItem", "position": 3, "name": "Spec-driven AI SDLC", "item": "https://edocedoc.github.io/dev-portfolio/case-studies/ai-sdlc/" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+    <header class="nav" data-nav>
+      <div class="nav__inner container">
+        <a href="../../" class="nav__brand" aria-label="Vince Aaron Genodipa — home">
+          <span class="nav__logo" aria-hidden="true">VG</span>
+          <span class="nav__name">Vince Genodipa</span>
+        </a>
+        <nav class="nav__links" aria-label="Primary" data-nav-links>
+          <a href="../../#solutions">What I solve</a>
+          <a href="../" class="is-active">Case studies</a>
+          <a href="../../#products">Products</a>
+          <a href="../../#experience">Experience</a>
+          <a href="../../blog/">Blog</a>
+          <a href="../../#contact" class="nav__cta-mobile">Start a project</a>
+        </nav>
+        <a href="../../#contact" class="btn btn--sm btn--primary nav__cta" data-magnetic>Start a project</a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Open menu" data-nav-toggle><span></span><span></span></button>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="../../">Home</a><span class="sep">/</span><a href="../">Case studies</a><span class="sep">/</span><span aria-current="page">Spec-driven AI SDLC</span>
+        </nav>
+
+        <header class="page-hero">
+          <p class="eyebrow">Case study · AI governance · Spec-driven development</p>
+          <h1 class="page-hero__title">Jira ticket → <em>governed release</em>, with guardrails at every step.</h1>
+          <p class="page-hero__lead">
+            I spearheaded spec-driven development at a healthcare information company: an AI SDLC
+            of 15 Claude skills, provisioned org-wide, that takes a ticket all the way to release.
+            Every stage leaves an auditable artifact, and nothing ships with a gap.
+          </p>
+        </header>
+
+        <dl class="page-meta">
+          <div><dt>Role</dt><dd>Spearheaded · designed &amp; provisioned</dd></div>
+          <div><dt>Context</dt><dd>Healthcare information company, APAC (name withheld)</dd></div>
+          <div><dt>Scope</dt><dd>15 skills · 9 stages · 3 gates</dd></div>
+          <div><dt>Tooling</dt><dd>Claude, Jira, Figma, Playwright, GrowthBook</dd></div>
+        </dl>
+
+        <div class="article">
+          <div class="prose">
+            <h2 id="problem">The problem</h2>
+            <p>
+              AI coding assistants made individual engineers faster, but the organization couldn't trust
+              the output. Requirements lived in people's heads, design decisions weren't recorded,
+              security review happened late (if at all), and nothing proved that a change was actually
+              tested before release. Faster code without governance just meant faster surprises in
+              production.
+            </p>
+
+            <h2 id="approach">The approach: spec first, evidence always</h2>
+            <p>
+              <strong>One command starts the orchestrator.</strong> It pulls the Jira ticket and runs an
+              adaptive clarification engine that asks only what's missing, turning the ticket into a full
+              requirements spec <em>before</em> any code is written. Every later stage is grounded in that
+              spec and in the real codebase, and each one leaves a file that a reviewer or auditor can
+              open.
+            </p>
+            <pre><code>$ /sdlc-orchestrator PROJ-1284</code></pre>
+            <p>Try it below: click a stage to see what it produces, or run the whole pipeline.</p>
+
+            <div class="breakout">
+              <div class="sdlc" data-sdlc>
+                <div class="sdlc__toolbar">
+                  <p class="sdlc__hint">Click a stage to inspect it, or run the pipeline.</p>
+                  <button class="btn btn--sm btn--primary" type="button" data-sdlc-run>
+                    <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.8v10.4L13 8z" fill="currentColor" /></svg>
+                    Run pipeline
+                  </button>
+                </div>
+                <div class="sdlc__track" data-sdlc-track role="list"></div>
+                <div class="sdlc__detail" data-sdlc-detail aria-live="polite"></div>
+              </div>
+            </div>
+
+            <h2 id="stages">Stages, artifacts and gates</h2>
+            <div class="table-scroll breakout">
+              <table class="stage-table">
+                <thead>
+                  <tr><th>Stage</th><th>Skills</th><th>Produces</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1. Requirements</td><td><code>jira-connector</code> <code>requirement-intelligence</code> <code>effort-estimator</code></td><td>Requirements spec via adaptive clarification, effort estimate</td></tr>
+                  <tr class="gate-row"><td>🔒 Gate 1</td><td colspan="2">Engineer approves the spec before design starts</td></tr>
+                  <tr><td>2. Design</td><td><code>design-to-code</code></td><td>Figma-to-code UI scaffolding mapped to the real component library</td></tr>
+                  <tr><td>3. Architecture</td><td><code>architecture-planner</code> <code>security-abuse-modeling</code></td><td>Architecture decision records, STRIDE-lite threat model</td></tr>
+                  <tr class="gate-row"><td>🔒 Gate 2</td><td colspan="2">Engineer approves design, ADRs and threat model before code</td></tr>
+                  <tr><td>4. Build</td><td><code>code-execution</code> <code>e2e-playwright</code></td><td>Secure, fully tested code with Playwright end-to-end coverage</td></tr>
+                  <tr><td>5. Observability</td><td><code>observability-enforcement</code></td><td>Enforced logging, metrics and tracing, plus GrowthBook kill switches</td></tr>
+                  <tr><td>6. QC Lite</td><td><code>qc-lite</code></td><td>Fast, evidence-backed quality report</td></tr>
+                  <tr><td>7. QC Guard</td><td><code>qc-guard</code></td><td>Release verdict: blocked until every required artifact exists</td></tr>
+                  <tr class="gate-row"><td>🔒 Gate 3</td><td colspan="2">Engineer approves the release</td></tr>
+                  <tr><td>8. Rollout</td><td><code>orchestrator</code></td><td>Flagged, staged rollout with a documented rollback path</td></tr>
+                  <tr><td>9. Monitoring</td><td><code>orchestrator</code></td><td>Post-release report and a complete audit trail on the ticket</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              A <strong>lite path</strong> handles small fixes without the full ceremony. Three
+              <strong>anytime</strong> skills (<code>code-auditor</code>, <code>retrospective</code> and
+              <code>innovation-spike</code>) can run outside the pipeline.
+            </p>
+
+            <h2 id="skills">15 skills, provisioned to the organization</h2>
+            <div class="breakout">
+              <div class="skills-board">
+                <div class="skills-board__grid">
+                  <div class="skillset"><h5>Orchestration</h5><ul><li><span>sdlc-</span>orchestrator</li><li><span>sdlc-</span>jira-connector</li></ul></div>
+                  <div class="skillset"><h5>Requirements</h5><ul><li><span>sdlc-</span>requirement-intelligence</li><li><span>sdlc-</span>effort-estimator</li></ul></div>
+                  <div class="skillset"><h5>Design</h5><ul><li><span>sdlc-</span>design-to-code</li><li><span>sdlc-</span>architecture-planner</li></ul></div>
+                  <div class="skillset"><h5>Build</h5><ul><li><span>sdlc-</span>code-execution</li><li><span>sdlc-</span>e2e-playwright</li></ul></div>
+                  <div class="skillset"><h5>Security &amp; Ops</h5><ul><li><span>sdlc-</span>security-abuse-modeling</li><li><span>sdlc-</span>observability-enforcement</li></ul></div>
+                  <div class="skillset"><h5>Quality</h5><ul><li><span>sdlc-</span>qc-lite</li><li><span>sdlc-</span>qc-guard</li></ul></div>
+                  <div class="skillset"><h5>Anytime</h5><ul><li><span>sdlc-</span>code-auditor</li><li><span>sdlc-</span>retrospective</li><li><span>sdlc-</span>innovation-spike</li></ul></div>
+                </div>
+              </div>
+            </div>
+
+            <h2 id="outcome">Outcome</h2>
+            <ul>
+              <li><strong>Faster delivery:</strong> engineers stop re-explaining context, because the spec and ADRs travel with the ticket.</li>
+              <li><strong>Fewer production surprises:</strong> threat models, E2E tests, observability and kill switches are required, not optional.</li>
+              <li><strong>A complete paper trail</strong> on every ticket, from the first clarifying question to the post-release report.</li>
+              <li><strong>Engineers stay in control:</strong> three approval gates mean AI proposes and people decide.</li>
+            </ul>
+            <p>
+              Read the companion post:
+              <a href="../../blog/spec-driven-ai-development/">How to let AI write code without losing control</a>.
+            </p>
+          </div>
+
+          <aside class="article__aside">
+            <h2>On this page</h2>
+            <nav class="toc" aria-label="Table of contents">
+              <a href="#problem">The problem</a>
+              <a href="#approach">Spec first, evidence always</a>
+              <a href="#stages">Stages &amp; gates</a>
+              <a href="#skills">15 skills</a>
+              <a href="#outcome">Outcome</a>
+            </nav>
+            <div class="tags"><span>Claude skills</span><span>Jira</span><span>ADRs</span><span>STRIDE-lite</span><span>Playwright</span><span>GrowthBook</span></div>
+          </aside>
+        </div>
+
+        <nav class="pager" aria-label="More case studies">
+          <a href="../zgnal-forge/"><small>← Previous</small><b>Zgnal Forge</b></a>
+          <a class="next" href="../clinical-ai-assistant/"><small>Next case study →</small><b>Clinical AI Assistant</b></a>
+        </nav>
+
+        <section class="cta-band" aria-label="Contact">
+          <h2>Want AI in your SDLC <em>without the chaos?</em></h2>
+          <a class="btn btn--primary btn--lg" href="../../#contact" data-magnetic>Start a project</a>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p>© <span data-year>2026</span> Vince Aaron Genodipa</p>
+        <nav aria-label="Footer">
+          <a href="../../">Home</a>
+          <a href="../">Case studies</a>
+          <a href="../../blog/">Blog</a>
+          <a href="../../#contact">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

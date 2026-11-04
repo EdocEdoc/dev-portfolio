@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>How to Let AI Write Code Without Losing Control | Vince Aaron Genodipa</title>
+    <meta
+      name="description"
+      content="Spec first, evidence always: five principles for spec-driven AI development, including approval gates, auditable artifacts, release blocking and kill switches, from building an AI SDLC used across an organization."
+    />
+    <meta name="author" content="Vince Aaron Genodipa" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#08080a" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://edocedoc.github.io/dev-portfolio/blog/spec-driven-ai-development/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Vince Aaron Genodipa" />
+    <meta property="og:title" content="How to let AI write code without losing control" />
+    <meta property="og:description" content="Spec first, evidence always: five principles for spec-driven AI development." />
+    <meta property="og:url" content="https://edocedoc.github.io/dev-portfolio/blog/spec-driven-ai-development/" />
+    <meta property="og:image" content="https://edocedoc.github.io/dev-portfolio/assets/og-image.jpg" />
+    <meta property="article:published_time" content="2026-11-03" />
+    <meta property="article:author" content="Vince Aaron Genodipa" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="../../js/main.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "headline": "How to let AI write code without losing control",
+            "description": "Spec first, evidence always: five principles for spec-driven AI development.",
+            "image": "https://edocedoc.github.io/dev-portfolio/assets/og-image.jpg",
+            "datePublished": "2026-11-03",
+            "dateModified": "2026-11-03",
+            "author": { "@type": "Person", "@id": "https://edocedoc.github.io/dev-portfolio/#person", "name": "Vince Aaron Genodipa", "url": "https://edocedoc.github.io/dev-portfolio/" },
+            "mainEntityOfPage": "https://edocedoc.github.io/dev-portfolio/blog/spec-driven-ai-development/",
+            "keywords": ["spec-driven development", "AI SDLC", "AI code governance", "Claude Code", "approval gates"]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://edocedoc.github.io/dev-portfolio/" },
+              { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://edocedoc.github.io/dev-portfolio/blog/" },
+              { "@type": "ListItem", "position": 3, "name": "How to let AI write code without losing control", "item": "https://edocedoc.github.io/dev-portfolio/blog/spec-driven-ai-development/" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+    <header class="nav" data-nav>
+      <div class="nav__inner container">
+        <a href="../../" class="nav__brand" aria-label="Vince Aaron Genodipa — home">
+          <span class="nav__logo" aria-hidden="true">VG</span>
+          <span class="nav__name">Vince Genodipa</span>
+        </a>
+        <nav class="nav__links" aria-label="Primary" data-nav-links>
+          <a href="../../#solutions">What I solve</a>
+          <a href="../../case-studies/">Case studies</a>
+          <a href="../../#products">Products</a>
+          <a href="../../#experience">Experience</a>
+          <a href="../" class="is-active">Blog</a>
+          <a href="../../#contact" class="nav__cta-mobile">Start a project</a>
+        </nav>
+        <a href="../../#contact" class="btn btn--sm btn--primary nav__cta" data-magnetic>Start a project</a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Open menu" data-nav-toggle><span></span><span></span></button>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="../../">Home</a><span class="sep">/</span><a href="../">Blog</a><span class="sep">/</span><span aria-current="page">Spec-driven AI development</span>
+        </nav>
+
+        <header class="page-hero">
+          <p class="eyebrow">Spec-driven development · AI SDLC</p>
+          <h1 class="page-hero__title">How to let AI write code <em>without losing control.</em></h1>
+          <p class="page-hero__lead">
+            AI made code cheap. It didn't make trust cheap. Here are the five principles I used to
+            build an AI SDLC an entire engineering organization could rely on.
+          </p>
+          <div class="post-meta">
+            <span class="author"><img src="../../assets/profile.webp" alt="" width="28" height="28" />Vince Aaron Genodipa</span>
+            <time datetime="2026-11-03">Nov 3, 2026</time>
+            <span>6 min read</span>
+          </div>
+        </header>
+
+        <div class="article article--single">
+          <div class="prose">
+            <p>
+              When a team first adopts an AI coding assistant, output goes up overnight. A few weeks
+              later the questions start. <em>Why was it built this way? Who decided we don't need
+              rate limiting? Was this tested against the real flow, or just the happy path?</em> The
+              code arrived faster than the reasoning behind it, and nobody can audit reasoning that was
+              never written down.
+            </p>
+            <p>
+              I hit this problem at a healthcare information company, where "move fast and break
+              things" isn't an option. The answer wasn't less AI. It was more structure around it. Here's
+              what worked.
+            </p>
+
+            <h2 id="spec-first">1. The spec comes before the code</h2>
+            <p>
+              Most bad AI-generated code is a faithful answer to a vague question. So the very first
+              stage turns the Jira ticket into a <strong>full requirements spec</strong>, using an
+              adaptive clarification step that asks only what's actually missing, such as edge cases,
+              acceptance criteria and constraints. Everything downstream is generated <em>against the
+              spec</em>, not against a one-line ticket title.
+            </p>
+            <blockquote>If the spec is wrong, you've lost an hour. If the code is wrong, you've lost a sprint.</blockquote>
+
+            <h2 id="artifacts">2. Every stage leaves an artifact</h2>
+            <p>
+              "The AI did it" is not an audit trail. Each stage writes a file a human can open:
+            </p>
+            <ul>
+              <li>Requirements spec and effort estimate</li>
+              <li>Architecture decision records (ADRs) grounded in the existing codebase</li>
+              <li>A STRIDE-lite threat and abuse model</li>
+              <li>Tests, including Playwright end-to-end coverage</li>
+              <li>An observability checklist and feature-flag config</li>
+              <li>QC reports where every claim links to evidence</li>
+            </ul>
+            <p>
+              Six months later, when someone asks why a decision was made, the answer is in the ticket.
+            </p>
+
+            <h2 id="gates">3. Humans own the gates</h2>
+            <p>
+              AI proposes; engineers decide. The pipeline pauses at three approval gates:
+            </p>
+            <ol>
+              <li><strong>After requirements:</strong> is this the right thing to build?</li>
+              <li><strong>After architecture and threat modeling:</strong> is this the right way to build it?</li>
+              <li><strong>Before release:</strong> is the evidence good enough to ship?</li>
+            </ol>
+            <p>
+              Gates go where a wrong decision is expensive to undo, not on every step. Too many gates and
+              people rubber-stamp them. Too few and you're back to trusting vibes.
+            </p>
+
+            <h2 id="blocking">4. Release is blocked until the evidence exists</h2>
+            <p>
+              The single most effective rule: a final QC stage checks that <strong>every required
+              artifact exists and is consistent</strong>, and if anything is missing, release is
+              blocked. No threat model? Blocked. E2E tests missing for a new flow? Blocked. It turns
+              "we should have documented that" into something the pipeline enforces, not something people
+              remember.
+            </p>
+
+            <h2 id="reversible">5. Make every release reversible</h2>
+            <p>
+              Even good process ships the occasional bad change. The pipeline enforces logging, metrics
+              and tracing on new code paths and wires a <strong>GrowthBook kill switch</strong>, so a
+              misbehaving feature can be turned off in seconds without a redeploy.
+            </p>
+
+            <h2 id="lite">Don't forget the lite path</h2>
+            <p>
+              A typo fix shouldn't need an ADR. A lightweight path for small fixes keeps the full
+              pipeline for work that deserves it, which is what keeps engineers from routing around the
+              process.
+            </p>
+
+            <h2 id="start">Where to start</h2>
+            <p>You don't need all fifteen skills on day one. Start with three:</p>
+            <ol>
+              <li>Generate a spec from every ticket before code, and keep it in the repo.</li>
+              <li>Require one artifact per stage you already have, such as tests and a short decision record.</li>
+              <li>Add one blocking check at release for missing artifacts.</li>
+            </ol>
+            <p>
+              Then add gates and stages where your team actually gets burned. The full nine-stage
+              version, with all fifteen skills and an interactive demo, is in the
+              <a href="../../case-studies/ai-sdlc/">AI SDLC case study</a>.
+            </p>
+          </div>
+        </div>
+
+        <nav class="pager" aria-label="More">
+          <a href="../"><small>← All posts</small><b>Blog</b></a>
+          <a class="next" href="../../case-studies/ai-sdlc/"><small>Related case study →</small><b>Spec-driven AI SDLC</b></a>
+        </nav>
+
+        <section class="cta-band" aria-label="Contact">
+          <h2>Want this pipeline <em>in your org?</em></h2>
+          <a class="btn btn--primary btn--lg" href="../../#contact" data-magnetic>Start a project</a>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p>© <span data-year>2026</span> Vince Aaron Genodipa</p>
+        <nav aria-label="Footer">
+          <a href="../../">Home</a>
+          <a href="../../case-studies/">Case studies</a>
+          <a href="../">Blog</a>
+          <a href="../../#contact">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

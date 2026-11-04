@@ -1,960 +1,1152 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="is-loading">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vince Aaron Genodipa | Software Engineer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Vince Aaron Genodipa — AI Systems & Product Engineer | Cebu, Philippines</title>
+    <meta
+      name="description"
+      content="Software engineer building AI systems that ship: agent orchestration, semantic search, retrieval-grounded AI assistants and governed spec-driven AI SDLC — plus the iOS, Android and web apps they live in. 6+ years. Cebu, PH · remote."
+    />
+    <meta name="author" content="Vince Aaron Genodipa" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#08080a" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://edocedoc.github.io/dev-portfolio/" />
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Vince Aaron Genodipa" />
+    <meta property="og:title" content="Vince Aaron Genodipa — AI Systems & Product Engineer" />
+    <meta
+      property="og:description"
+      content="Agent orchestration, semantic search, grounded AI assistants and governed AI delivery — shipped on iOS, Android and web."
+    />
+    <meta property="og:url" content="https://edocedoc.github.io/dev-portfolio/" />
+    <meta property="og:image" content="https://edocedoc.github.io/dev-portfolio/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Vince Aaron Genodipa — I build AI systems that ship." />
+    <meta property="profile:first_name" content="Vince Aaron" />
+    <meta property="profile:last_name" content="Genodipa" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Vince Aaron Genodipa — AI Systems & Product Engineer" />
+    <meta
+      name="twitter:description"
+      content="Agent orchestration, semantic search, grounded AI assistants and governed AI delivery — shipped on iOS, Android and web."
+    />
+    <meta name="twitter:image" content="https://edocedoc.github.io/dev-portfolio/assets/og-image.jpg" />
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="alternate" type="text/plain" title="LLM summary" href="llms.txt" />
+    <link rel="sitemap" type="application/xml" href="sitemap.xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+    />
+    <link rel="preload" as="image" href="assets/profile.webp" type="image/webp" />
     <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="container">
-      <header>
-        <div class="profile">
-          <img src="assets/profile1x1.jpg" alt="Vince Aaron Genodipa" />
-        </div>
-        <h1 class="name">Vince Aaron Genodipa</h1>
-        <h2 class="title">Software Engineer</h2>
-        <div class="contact">
-          <div class="contact-item">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              fill="currentColor"
-              viewBox="0 0 16 16"
-            >
-              <path
-                d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2Zm13 2.383-4.708 2.825L15 11.105V5.383Zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741ZM1 11.105l4.708-2.897L1 5.383v5.722Z"
-              />
-            </svg>
-            <a href="mailto:vagenodipa@gmail.com">vagenodipa@gmail.com</a>
-          </div>
-          <div class="contact-item">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              fill="currentColor"
-              viewBox="0 0 16 16"
-            >
-              <path
-                d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"
-              />
-            </svg>
-            <a href="tel:+639773378316">+63 977 337 8316</a>
-          </div>
-          <div class="contact-item">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              fill="currentColor"
-              viewBox="0 0 16 16"
-            >
-              <path
-                d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"
-              />
-            </svg>
-            <span>Cebu, Philippines</span>
-          </div>
-        </div>
-      </header>
+    <noscript><style>.preloader{display:none!important}html.is-loading{overflow:auto}</style></noscript>
 
-      <section class="section">
-        <p class="summary">
-          Experienced Mobile and Web Developer with
-          <span class="experience-years">5</span> years of expertise in
-          cross-platform development for iOS, Android, and Web Applications.
-          Skilled in building and deploying full-stack applications using modern
-          frameworks and technologies. Proficient in React Native, Xamarin,
-          React.js, and .NET, with a strong background in UI/UX design, cloud
-          services, and version control.
-        </p>
-      </section>
+    <script type="importmap">
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" } }
+    </script>
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="js/main.js" defer></script>
+    <script type="module" src="js/scene.js"></script>
 
-      <section class="section award-highlight">
-        <h2 class="section-title">Award Spotlight</h2>
-        <div class="award-card">
-          <div class="award-details">
-            <p class="award-eyebrow">
-              <a
-                href="https://hf.cebutechcommunities.org/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Hacktoberfest 2025</a
-              >
-            </p>
-            <h3>Best Use of AI Winner</h3>
-            <p>
-              Quiz Attack was recognized at the Cebu chapter of
-              <a
-                href="https://hf.cebutechcommunities.org/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Hacktoberfest 2025</a
-              >
-              for pushing the boundaries of applied AI in education, delivering
-              real-time quiz generation and battles for students using Google
-              Gemini and Firebase.
-            </p>
-            <ul>
-              <li>Real-time AI-generated lectures and quizzes</li>
-              <li>Head-to-head student quiz battles</li>
-              <li>Built with React, Firebase, and Google Gemini</li>
-            </ul>
-            <div class="award-actions">
-              <a
-                href="assets/Vince%20Aaron%20Genodipa%20-%20Best%20Use%20of%20AI.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn"
-                >View Certificate</a
-              >
-              <a href="https://quizattack.app/" target="_blank">Visit Quiz Attack</a>
-            </div>
-          </div>
-          <div class="award-certificate">
-            <iframe
-              src="assets/Vince%20Aaron%20Genodipa%20-%20Best%20Use%20of%20AI.pdf#view=FitH"
-              title="Quiz Attack - Best Use of AI Certificate"
-              loading="lazy"
-            ></iframe>
-            <p class="certificate-hint">
-              Having trouble viewing? <a
-                href="assets/Vince%20Aaron%20Genodipa%20-%20Best%20Use%20of%20AI.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Download the certificate</a
-              >.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">Work Experience</h2>
-        <div class="cards">
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">Mobile Developer</h3>
-                <p class="card-subtitle">MIMS</p>
-              </div>
-              <p class="card-date">Oct 2023 - Present</p>
-            </div>
-            <div class="card-content">
-              <ul>
-                <li>
-                  Supported two React Native applications, responsible for
-                  feature development, bug fixes, and production deployment for
-                  both iOS and Android versions.
-                </li>
-                <li>
-                  Collaborated with the team to develop a feature generating
-                  company revenue through ad banners.
-                </li>
-                <li>
-                  Contributed to a feature improving user session retention by
-                  3%
-                </li>
-                <li>
-                  Assisted in increasing course enrollment in emerging markets
-                  like the Philippines and Singapore by over 10%.
-                </li>
-                <li>
-                  Helped optimize application load time by 70%, using
-                  pagination, data cache and pre-fetching.
-                </li>
-                <li>
-                  Implemented analytics using Google Analytics for the business
-                  team, leading to the development of more than three
-                  user-driven features based on metrics.
-                </li>
-              </ul>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">React Native</span>
-              <span class="skill-tag">iOS</span>
-              <span class="skill-tag">Android</span>
-              <span class="skill-tag">Google Analytics</span>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">
-                  Team Lead | Senior Application Developer
-                </h3>
-                <p class="card-subtitle">BytePulse IT Solutions</p>
-              </div>
-              <p class="card-date">Dec 2022 - Present</p>
-            </div>
-            <div class="card-content">
-              <ul>
-                <li>Supplier of business mobile app solutions.</li>
-                <li>
-                  Led development efforts across multiple projects, ensuring
-                  high-quality code and efficient workflows.
-                </li>
-                <li>
-                  Worked on 2 .NET API projects and developed 7 React Native
-                  mobile applications.
-                </li>
-                <li>Developed and maintained 2 Xamarin mobile applications.</li>
-                <li>
-                  Built and deployed 2 web applications using React.js/TSX and
-                  integrated Microsoft Teams.
-                </li>
-                <li>
-                  Developed and deployed 5 WordPress websites using Elementor
-                  and SiteGround.
-                </li>
-              </ul>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">Team Leadership</span>
-              <span class="skill-tag">.NET</span>
-              <span class="skill-tag">React Native</span>
-              <span class="skill-tag">Xamarin</span>
-              <span class="skill-tag">React.js</span>
-              <span class="skill-tag">WordPress</span>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">Mobile Developer Consultant</h3>
-                <p class="card-subtitle">RedCoreSolutions (Contract)</p>
-              </div>
-              <p class="card-date">Jul 2022</p>
-            </div>
-            <div class="card-content">
-              <p><strong>Singlife Plan & Protect PH APP</strong></p>
-              <ul>
-                <li>
-                  Designed and implemented features and functionalities for both
-                  iOS and Android platforms.
-                </li>
-                <li>
-                  Ensured smooth performance, responsiveness, and cross-platform
-                  compatibility.
-                </li>
-                <li>
-                  Regularly updated the app to include new features, bug fixes,
-                  and performance improvements.
-                </li>
-                <li>
-                  Collaborated with backend developers and UX/UI teams to
-                  deliver a seamless user experience.
-                </li>
-                <li>
-                  Managed app deployment and updates via App Store and Google
-                  Play.
-                </li>
-              </ul>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">Mobile Development</span>
-              <span class="skill-tag">iOS</span>
-              <span class="skill-tag">Android</span>
-              <span class="skill-tag">App Store</span>
-              <span class="skill-tag">Google Play</span>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">
-                  Mobile Developer | Team Lead - Full Stack
-                </h3>
-                <p class="card-subtitle">Convrtx (Contract)</p>
-              </div>
-              <p class="card-date">Feb 2022</p>
-            </div>
-            <div class="card-content">
-              <p>
-                <strong>Canco App, MEME App, GOWild App, Fitness App</strong>
-              </p>
-              <ul>
-                <li>
-                  Led a team of 10+ to build and maintain 4 React Native mobile
-                  applications, landing and promotional pages using
-                  React.js/TSX, and an admin dashboard with a Node.js back-end.
-                </li>
-                <li>
-                  Developed and maintained a social media React Native mobile
-                  application.
-                </li>
-                <li>
-                  Implemented user authentication using Facebook, Twitter, and
-                  Google.
-                </li>
-                <li>Managed data storage and file handling.</li>
-                <li>Ensured a responsive UI across different devices.</li>
-                <li>
-                  Integrated Firebase services including authentication,
-                  messaging, and storage.
-                </li>
-              </ul>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">Team Leadership</span>
-              <span class="skill-tag">React Native</span>
-              <span class="skill-tag">React.js</span>
-              <span class="skill-tag">Node.js</span>
-              <span class="skill-tag">Firebase</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section projects">
-        <h2 class="section-title">Notable Projects</h2>
-        <div class="cards">
-          <div class="card project-card">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">
-                  CashHandler App, AIMS App, Tagbalay App
-                </h3>
-                <p class="card-subtitle">Ramon Aboitiz Foundation Inc.</p>
-              </div>
-              <p class="card-date">Feb 2022</p>
-            </div>
-            <div class="card-content">
-              <ul>
-                <li>Implemented cashflow report generation as a PDF file.</li>
-                <li>
-                  Handled local data storage & file handling permissions &
-                  report generation in Excel format.
-                </li>
-                <li>
-                  Managed device access permissions for local data storage &
-                  file handling.
-                </li>
-                <li>Integrated CI/CD for Xamarin in Azure DevOps pipeline.</li>
-                <li>Integrated API for data consolidation & syncing.</li>
-                <li>Implemented Microsoft Graph API for authentication.</li>
-              </ul>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">Xamarin</span>
-              <span class="skill-tag">Azure DevOps</span>
-              <span class="skill-tag">CI/CD</span>
-              <span class="skill-tag">Microsoft Graph API</span>
-              <span class="skill-tag">PDF Generation</span>
-            </div>
-          </div>
-
-          <div class="card project-card">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">Singlife Plan & Protect PH App</h3>
-                <p class="card-subtitle">RedCoreSolutions</p>
-              </div>
-              <p class="card-date">Jul 2022</p>
-            </div>
-            <div class="card-content">
-              <ul>
-                <li>
-                  Designed and implemented features for iOS and Android
-                  platforms.
-                </li>
-                <li>Ensured cross-platform compatibility and responsive UI.</li>
-                <li>
-                  Regularly updated with new features and performance
-                  improvements.
-                </li>
-                <li>Managed app deployment via App Store and Google Play.</li>
-              </ul>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">React Native</span>
-              <span class="skill-tag">iOS</span>
-              <span class="skill-tag">Android</span>
-              <span class="skill-tag">App Deployment</span>
-            </div>
-          </div>
-
-          <div class="card project-card">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">Social Media Applications</h3>
-                <p class="card-subtitle">Convrtx</p>
-              </div>
-              <p class="card-date">Feb 2022</p>
-            </div>
-            <div class="card-content">
-              <ul>
-                <li>
-                  Built and maintained multiple social media and lifestyle apps.
-                </li>
-                <li>
-                  Implemented social authentication (Facebook, Twitter, Google).
-                </li>
-                <li>Integrated Firebase services for real-time features.</li>
-                <li>Created responsive UIs across multiple device types.</li>
-              </ul>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">React Native</span>
-              <span class="skill-tag">Social Auth</span>
-              <span class="skill-tag">Firebase</span>
-              <span class="skill-tag">Responsive UI</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section showcase">
-        <h2 class="section-title">Project Showcase</h2>
-
-        <div class="project-group">
-          <h3 class="project-group-title">React Applications</h3>
-          <div class="project-showcase-grid">
-            <article class="showcase-card">
-              <div class="project-preview">
-                <iframe
-                  src="https://quizattack.app/"
-                  title="Quiz Attack"
-                  loading="lazy"
-                  allow="autoplay 'none'; encrypted-media 'none'"
-                  sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
-                ></iframe>
-              </div>
-              <div class="project-card-body">
-                <h4>Quiz Attack</h4>
-                <p>
-                  A competitive 1v1 quiz battle web app where students challenge
-                  each other using AI-generated lectures and quizzes. Built with
-                  React, Firebase, and Google Gemini. Awarded Best Use of AI at
-                  Hacktoberfest 2025.
-                </p>
-                <div class="project-links">
-                  <a href="https://quizattack.app/" target="_blank">Visit Site</a>
-                  <a
-                    href="assets/Vince%20Aaron%20Genodipa%20-%20Best%20Use%20of%20AI.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >View Certificate</a
-                  >
-                </div>
-              </div>
-            </article>
-
-            <article class="showcase-card">
-              <div class="project-preview">
-                <iframe
-                  src="https://lynkaro.me/"
-                  title="Lynkaro"
-                  loading="lazy"
-                  allow="autoplay 'none'; encrypted-media 'none'"
-                  sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
-                ></iframe>
-              </div>
-              <div class="project-card-body">
-                <h4>Lynkaro</h4>
-                <p>
-                  Capture and Convert Leads Effortlessly. IT'S FREE! The ultimate
-                  tool to streamline your sales pipeline, track progress, and
-                  close more deals faster.
-                </p>
-                <div class="project-links">
-                  <a href="https://lynkaro.me/" target="_blank">Visit Site</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="showcase-card">
-              <div class="project-preview">
-                <iframe
-                  src="https://empryn.net/"
-                  title="Empryn"
-                  loading="lazy"
-                  allow="autoplay 'none'; encrypted-media 'none'"
-                  sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
-                ></iframe>
-              </div>
-              <div class="project-card-body">
-                <h4>Empryn</h4>
-                <p>
-                  Your Business. Digitally PRINTED. Empowering businesses to
-                  leave their Empryn on the digital world.
-                </p>
-                <div class="project-links">
-                  <a href="https://empryn.net/" target="_blank">Visit Site</a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <div class="project-group">
-          <h3 class="project-group-title">WordPress Builds</h3>
-          <div class="project-showcase-grid">
-            <article class="showcase-card">
-              <div class="project-preview">
-                <iframe
-                  src="https://joannelawrencebooks.com/"
-                  title="Joanne Lawrence Books"
-                  loading="lazy"
-                  allow="autoplay 'none'; encrypted-media 'none'"
-                  sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
-                ></iframe>
-              </div>
-              <div class="project-card-body">
-                <h4>Joanne Lawrence Books</h4>
-                <p>
-                  Elegant author portfolio with emphasis on book launches and
-                  newsletter growth.
-                </p>
-                <div class="project-links">
-                  <a href="https://joannelawrencebooks.com/" target="_blank"
-                    >Visit Site</a
-                  >
-                </div>
-              </div>
-            </article>
-
-            <article class="showcase-card">
-              <div class="project-preview">
-                <iframe
-                  src="https://globalegacy.us/"
-                  title="Global Legacy"
-                  loading="lazy"
-                  allow="autoplay 'none'; encrypted-media 'none'"
-                  sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
-                ></iframe>
-              </div>
-              <div class="project-card-body">
-                <h4>Global Legacy</h4>
-                <p>
-                  Corporate presence for a global consulting brand with
-                  high-contrast storytelling.
-                </p>
-                <div class="project-links">
-                  <a href="https://globalegacy.us/" target="_blank"
-                    >Visit Site</a
-                  >
-                </div>
-              </div>
-            </article>
-
-            <article class="showcase-card">
-              <div class="project-preview">
-                <iframe
-                  src="https://lithouse.agency/"
-                  title="Lithouse Agency"
-                  loading="lazy"
-                  allow="autoplay 'none'; encrypted-media 'none'"
-                  sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
-                ></iframe>
-              </div>
-              <div class="project-card-body">
-                <h4>Lithouse Agency</h4>
-                <p>
-                  Modern agency site combining service overviews with bold
-                  motion-inspired layouts.
-                </p>
-                <div class="project-links">
-                  <a href="https://lithouse.agency/" target="_blank"
-                    >Visit Site</a
-                  >
-                </div>
-              </div>
-            </article>
-
-            <article class="showcase-card">
-              <div class="project-preview">
-                <iframe
-                  src="https://shelliegreenbakernovels.com/"
-                  title="Shellie Greenbaker Novels"
-                  loading="lazy"
-                  allow="autoplay 'none'; encrypted-media 'none'"
-                  sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
-                ></iframe>
-              </div>
-              <div class="project-card-body">
-                <h4>Shellie Greenbaker Novels</h4>
-                <p>
-                  Immersive storytelling hub highlighting the author’s series
-                  and reader resources.
-                </p>
-                <div class="project-links">
-                  <a href="https://shelliegreenbakernovels.com/" target="_blank"
-                    >Visit Site</a
-                  >
-                </div>
-              </div>
-            </article>
-
-            <article class="showcase-card">
-              <div class="project-preview">
-                <iframe
-                  src="https://donaldpollockpublications.com/"
-                  title="Donald Pollock Publications"
-                  loading="lazy"
-                  allow="autoplay 'none'; encrypted-media 'none'"
-                  sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
-                ></iframe>
-              </div>
-              <div class="project-card-body">
-                <h4>Donald Pollock Publications</h4>
-                <p>
-                  Publishing showcase with catalog browsing and author-driven
-                  storytelling.
-                </p>
-                <div class="project-links">
-                  <a href="https://donaldpollockpublications.com/" target="_blank"
-                    >Visit Site</a
-                  >
-                </div>
-              </div>
-            </article>
-
-            <article class="showcase-card">
-              <div class="project-preview">
-                <iframe
-                  src="https://vanderbiltliteraryagency.com/"
-                  title="Vanderbilt Literary Agency"
-                  loading="lazy"
-                  allow="autoplay 'none'; encrypted-media 'none'"
-                  sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
-                ></iframe>
-              </div>
-              <div class="project-card-body">
-                <h4>Vanderbilt Literary Agency</h4>
-                <p>
-                  Agency landing page with service breakdowns and dynamic client
-                  roster highlights.
-                </p>
-                <div class="project-links">
-                  <a href="https://vanderbiltliteraryagency.com/" target="_blank"
-                    >Visit Site</a
-                  >
-                </div>
-              </div>
-            </article>
-
-            <article class="showcase-card">
-              <div class="project-preview">
-                <iframe
-                  src="https://metroscreenfilms.com/"
-                  title="Metro Screen Films"
-                  loading="lazy"
-                  allow="autoplay 'none'; encrypted-media 'none'"
-                  sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
-                ></iframe>
-              </div>
-              <div class="project-card-body">
-                <h4>Metro Screen Films</h4>
-                <p>
-                  Cinematic experience for a film studio with showcase reels and
-                  production notes.
-                </p>
-                <div class="project-links">
-                  <a href="https://metroscreenfilms.com/" target="_blank"
-                    >Visit Site</a
-                  >
-                </div>
-              </div>
-            </article>
-
-            <article class="showcase-card">
-              <div class="project-preview">
-                <iframe
-                  src="https://nobleworksmedia.com/"
-                  title="Noble Works Media"
-                  loading="lazy"
-                  allow="autoplay 'none'; encrypted-media 'none'"
-                  sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
-                ></iframe>
-              </div>
-              <div class="project-card-body">
-                <h4>Noble Works Media</h4>
-                <p>
-                  Creative media site featuring service tiers and compelling
-                  brand storytelling.
-                </p>
-                <div class="project-links">
-                  <a href="https://nobleworksmedia.com/" target="_blank"
-                    >Visit Site</a
-                  >
-                </div>
-              </div>
-            </article>
-
-            <article class="showcase-card">
-              <div class="project-preview">
-                <iframe
-                  src="https://blindheroesworldwide.org/"
-                  title="Blind Heroes Worldwide"
-                  loading="lazy"
-                  allow="autoplay 'none'; encrypted-media 'none'"
-                  sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
-                ></iframe>
-              </div>
-              <div class="project-card-body">
-                <h4>Blind Heroes Worldwide</h4>
-                <p>
-                  Accessibility-focused nonprofit experience elevating stories
-                  of veterans and volunteers.
-                </p>
-                <div class="project-links">
-                  <a href="https://blindheroesworldwide.org/" target="_blank"
-                    >Visit Site</a
-                  >
-                </div>
-              </div>
-            </article>
-
-            <article class="showcase-card">
-              <div class="project-preview">
-                <iframe
-                  src="https://manhattanmediapress.com/"
-                  title="Manhattan Media Press"
-                  loading="lazy"
-                  allow="autoplay 'none'; encrypted-media 'none'"
-                  sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
-                ></iframe>
-              </div>
-              <div class="project-card-body">
-                <h4>Manhattan Media Press</h4>
-                <p>
-                  Publishing and media platform with integrated catalog access
-                  and client stories.
-                </p>
-                <div class="project-links">
-                  <a href="https://manhattanmediapress.com/" target="_blank"
-                    >Visit Site</a
-                  >
-                </div>
-              </div>
-            </article>
-
-            <article class="showcase-card">
-              <div class="project-preview">
-                <iframe
-                  src="https://crown888press.com/"
-                  title="Crown 888 Press"
-                  loading="lazy"
-                  allow="autoplay 'none'; encrypted-media 'none'"
-                  sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
-                ></iframe>
-              </div>
-              <div class="project-card-body">
-                <h4>Crown 888 Press</h4>
-                <p>
-                  Boutique publishing site featuring author spotlights and
-                  direct order pathways.
-                </p>
-                <div class="project-links">
-                  <a href="https://crown888press.com/" target="_blank"
-                    >Visit Site</a
-                  >
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">Skills & Technologies</h2>
-        <div class="skills-container">
-          <div class="skills-column">
-            <div class="skills-category">
-              <h3>Mobile Development</h3>
-              <ul class="skills-list">
-                <li>React Native (Expo CLI, React Native CLI)</li>
-                <li>Xamarin (.NET, XAML)</li>
-                <li>iOS & Android Development</li>
-                <li>Mobile UI/UX Design</li>
-                <li>App Store & Google Play Deployment</li>
-              </ul>
-            </div>
-
-            <div class="skills-category">
-              <h3>Web Development</h3>
-              <ul class="skills-list">
-                <li>JavaScript / TypeScript</li>
-                <li>React.js</li>
-                <li>.NET</li>
-                <li>HTML / CSS</li>
-                <li>Bootstrap</li>
-                <li>WordPress / Elementor</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="skills-column">
-            <div class="skills-category">
-              <h3>Technologies & Platforms</h3>
-              <ul class="skills-list">
-                <li>Git / Github</li>
-                <li>Microsoft Azure DevOps</li>
-                <li>Office 365</li>
-                <li>Firebase</li>
-                <li>Heroku</li>
-                <li>CI/CD Pipelines</li>
-              </ul>
-            </div>
-
-            <div class="skills-category">
-              <h3>Professional Skills</h3>
-              <ul class="skills-list">
-                <li>Team Leadership</li>
-                <li>Project Management</li>
-                <li>Cross-functional Collaboration</li>
-                <li>Problem Solving</li>
-                <li>Technical Documentation</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section partners">
-        <h2 class="section-title">Partners/Clients</h2>
-        <div class="carousel">
-          <div class="carousel-track">
-            <img src="assets/BLINDHEROS-LOGO.png" alt="BlindHeros" />
-            <img
-              src="assets/DONALD-POLLOCK-LOGO.png"
-              alt="DonaldPollock Publication"
-            />
-            <img src="assets/MANHATAN-LOGO.png" alt="Manhatan" />
-            <img
-              src="assets/METROSCREEN-FILMS-LOGO.png"
-              alt="MetroScreen Films"
-            />
-            <img
-              src="assets/NOBLEWORKS-MEDIA-LOGO.png"
-              alt="NobleWorks Media"
-            />
-            <img src="assets/RAFI-LOGO.png" alt="Rafi" />
-            <img src="assets/RAFI-MFI-LOGO.webp" alt="Rafi MFI" />
-            <img src="assets/SINGLIFE-LOGO.png" alt="Singlife" />
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">About Me</h2>
-        <div class="about-grid">
-          <div class="about-content">
-            <p>
-              I'm a passionate software engineer with a focus on creating
-              efficient, scalable, and user-friendly digital solutions. With
-              <span class="experience-years">5</span> years of experience in
-              cross-platform development, I've
-              successfully delivered numerous mobile and web applications across
-              various industries.
-            </p>
-            <br />
-            <p>
-              As a team leader and developer, I pride myself on writing clean,
-              maintainable code and creating intuitive user experiences. My goal
-              is to leverage technology to solve real-world problems and deliver
-              value to businesses and end-users alike.
-            </p>
-            <br />
-            <p>
-              I continuously expand my knowledge in emerging technologies and
-              best practices to stay at the forefront of software development.
-            </p>
-          </div>
-
-          <div class="education">
-            <h3>Education</h3>
-            <p>
-              <strong>Bachelor of Science in Information Technology</strong>
-            </p>
-            <p>Cebu Technological University Argao Campus</p>
-            <p><em>Magna Cum Laude</em></p>
-
-            <div class="honors">
-              <h4>Honors & Awards</h4>
-              <ul class="skills-list">
-                <li>
-                  Social Responsibility and Civic Engagement Awardee (ROTC)
-                </li>
-                <li>Best Capstone Project Awardee</li>
-                <li>Programmer Of the Year Awardee</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div class="cta">
-        <h2>Let's Work Together</h2>
-        <p>
-          I'm always open to discussing new projects, creative ideas or
-          opportunities to be part of your vision.
-        </p>
-        <a href="mailto:vagenodipa@gmail.com" class="btn">Get In Touch</a>
-        <div class="contact-iframe-wrapper">
-          <iframe
-            src="https://vagenodipa.lynkaro.me/"
-            title="Lynkaro Contact Form"
-            loading="lazy"
-            frameborder="0"
-          ></iframe>
-          <div class="contact-iframe-hint">
-            <p>
-              Prefer email? Reach out via
-              <a href="mailto:vagenodipa@gmail.com">vagenodipa@gmail.com</a>.
-            </p>
-            <p class="lynkaro-credit">
-              powered by
-              <a href="https://lynkaro.me/" target="_blank" rel="noopener noreferrer"
-                >Lynkaro</a
-              >
-              - Capture and Convert Leads Effortlessly
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <footer>
-        <p>&copy; 2025 Vince Aaron Genodipa. All rights reserved.</p>
-      </footer>
-    </div>
-  </body>
-  <script>
-    const EXPERIENCE_START_YEAR = 2020;
-    const yearsExperience = Math.max(
-      1,
-      new Date().getFullYear() - EXPERIENCE_START_YEAR
-    );
-    document.querySelectorAll(".experience-years").forEach((element) => {
-      element.textContent = yearsExperience;
-    });
-
-    const track = document.querySelector(".carousel-track");
-    const images = Array.from(track.children);
-
-    // Duplicate images to create a seamless loop
-    images.forEach((image) => {
-      const clone = image.cloneNode(true);
-      track.appendChild(clone);
-    });
-
-    let scrollAmount = 0;
-
-    function scrollCarousel() {
-      scrollAmount -= 1; // Adjust speed by changing this value
-      if (Math.abs(scrollAmount) >= track.scrollWidth / 2) {
-        scrollAmount = 0; // Reset scroll position to create seamless effect
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://edocedoc.github.io/dev-portfolio/#website",
+            "url": "https://edocedoc.github.io/dev-portfolio/",
+            "name": "Vince Aaron Genodipa — AI Systems & Product Engineer",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://edocedoc.github.io/dev-portfolio/#person"
+            }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://edocedoc.github.io/dev-portfolio/#profile",
+            "url": "https://edocedoc.github.io/dev-portfolio/",
+            "name": "Vince Aaron Genodipa — Portfolio",
+            "isPartOf": {
+              "@id": "https://edocedoc.github.io/dev-portfolio/#website"
+            },
+            "mainEntity": {
+              "@id": "https://edocedoc.github.io/dev-portfolio/#person"
+            },
+            "dateModified": "2026-11-03"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://edocedoc.github.io/dev-portfolio/#person",
+            "name": "Vince Aaron Genodipa",
+            "alternateName": [
+              "Vince Genodipa",
+              "Vince"
+            ],
+            "url": "https://edocedoc.github.io/dev-portfolio/",
+            "image": "https://edocedoc.github.io/dev-portfolio/assets/profile.webp",
+            "email": "mailto:vagenodipa@gmail.com",
+            "jobTitle": "Software Engineer — AI Systems, Mobile & Web",
+            "description": "Software engineer with 6+ years building AI systems and cross-platform products: agent orchestration and agent swarms, semantic search, retrieval-grounded AI assistants, spec-driven AI SDLC, and React Native, React and .NET applications.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Cebu",
+              "addressCountry": "PH"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Cebu Technological University — Argao Campus"
+            },
+            "award": [
+              "Best Use of AI — Hacktoberfest 2025 (Cebu Tech Communities)",
+              "Magna Cum Laude — BS Information Technology",
+              "Programmer of the Year",
+              "Best Capstone Project"
+            ],
+            "knowsAbout": [
+              "AI agent orchestration",
+              "Multi-agent systems",
+              "Semantic search",
+              "Retrieval-augmented generation",
+              "Spec-driven development",
+              "AI-assisted software development lifecycle",
+              "Claude Code",
+              "React Native",
+              "React",
+              "TypeScript",
+              ".NET",
+              "Xamarin",
+              "Firebase",
+              "iOS and Android development",
+              "Web performance"
+            ],
+            "sameAs": [
+              "https://github.com/EdocEdoc"
+            ]
+          },
+          {
+            "@type": "ItemList",
+            "name": "Products built by Vince Aaron Genodipa",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "Workspace Master",
+                  "applicationCategory": "BusinessApplication",
+                  "description": "Agent orchestration command center: a live 3D office floor where a swarm of role-based AI agents works a real Kanban board.",
+                  "creator": {
+                    "@id": "https://edocedoc.github.io/dev-portfolio/#person"
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@type": "WebApplication",
+                  "name": "EvenTidey",
+                  "url": "https://eventidey.com/",
+                  "applicationCategory": "BusinessApplication",
+                  "operatingSystem": "Any (browser)",
+                  "description": "All-in-one event platform for weddings, birthdays, corporate events and reunions: digital invitations, RSVP collection, QR check-in and a live photo wall. Launched and serving clients.",
+                  "creator": {
+                    "@id": "https://edocedoc.github.io/dev-portfolio/#person"
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "Daily Forge",
+                  "applicationCategory": "DeveloperApplication",
+                  "description": "Autonomous dev studio that ideates, builds, audits and deploys one small, useful web app per day.",
+                  "creator": {
+                    "@id": "https://edocedoc.github.io/dev-portfolio/#person"
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                  "@type": "WebApplication",
+                  "name": "ForgeHub",
+                  "url": "https://forgehub.link/",
+                  "applicationCategory": "UtilitiesApplication",
+                  "operatingSystem": "Any (browser)",
+                  "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD"
+                  },
+                  "description": "A library of 18 free, private tools that run entirely in your browser — no sign-ups, no uploads.",
+                  "creator": {
+                    "@id": "https://edocedoc.github.io/dev-portfolio/#person"
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "item": {
+                  "@type": "WebApplication",
+                  "name": "Quiz Attack",
+                  "url": "https://quizattack.app/",
+                  "applicationCategory": "EducationalApplication",
+                  "description": "1v1 quiz battles with AI-generated lectures and quizzes. Best Use of AI winner, Hacktoberfest 2025.",
+                  "creator": {
+                    "@id": "https://edocedoc.github.io/dev-portfolio/#person"
+                  }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 6,
+                "item": {
+                  "@type": "WebApplication",
+                  "name": "Lynkaro",
+                  "url": "https://lynkaro.me/",
+                  "applicationCategory": "BusinessApplication",
+                  "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD"
+                  },
+                  "description": "Free lead-capture and pipeline tool to organize contacts, track leads and close more deals.",
+                  "creator": {
+                    "@id": "https://edocedoc.github.io/dev-portfolio/#person"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What does Vince Aaron Genodipa do?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Vince is a Cebu-based software engineer who builds AI systems and the products around them: agent orchestration, semantic search, retrieval-grounded AI assistants, governed AI delivery pipelines, and cross-platform iOS, Android and web apps."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What AI systems has Vince built?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A clinical AI assistant for web and mobile that answers from a publisher's own content with cited sources; semantic search integrations; a spec-driven AI SDLC of 15 skills that takes a Jira ticket to a governed release; Workspace Master, an agent-swarm orchestration command center; and Daily Forge, an autonomous studio that has shipped 18 apps to ForgeHub."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is a spec-driven AI SDLC?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It is a delivery pipeline where AI agents turn a ticket into a requirements spec first, then produce architecture decision records, threat models, tested code, observability and QC evidence, with human approval gates. Release is blocked until every required artifact exists."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Vince available for freelance, contract or full-time work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Vince takes on AI, mobile and web engagements remotely from Cebu, Philippines. Reach him at vagenodipa@gmail.com or through the contact form on his portfolio."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which technologies does Vince work with?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Claude and Claude Code skills, Google Gemini, semantic/vector search, React Native, React, TypeScript, .NET, Xamarin, Firebase, Playwright, Cloudflare, Azure DevOps, Jira, Figma and GrowthBook."
+                }
+              }
+            ]
+          }
+        ]
       }
-      track.style.transform = `translateX(${scrollAmount}px)`;
-      requestAnimationFrame(scrollCarousel);
-    }
+    </script>
+  </head>
 
-    scrollCarousel();
-  </script>
+  <body>
+    <!-- ============ PRELOADER ============ -->
+    <div class="preloader" role="status" aria-live="polite" aria-label="Loading site">
+      <div class="preloader__inner">
+        <div class="preloader__mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="56" height="56">
+            <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="2" />
+            <circle class="preloader__ring" cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" pathLength="100" />
+            <text x="32" y="38" text-anchor="middle" font-size="18" font-weight="600" fill="currentColor" font-family="Geist, system-ui, sans-serif">VG</text>
+          </svg>
+        </div>
+        <div class="preloader__count"><span data-preload-count>0</span><small>%</small></div>
+        <div class="preloader__bar"><span data-preload-bar></span></div>
+        <p class="preloader__status" data-preload-status>Loading assets</p>
+      </div>
+    </div>
+
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+    <!-- ============ NAV ============ -->
+    <header class="nav" data-nav>
+      <div class="nav__inner container">
+        <a href="#top" class="nav__brand" aria-label="Vince Aaron Genodipa — home">
+          <span class="nav__logo" aria-hidden="true">VG</span>
+          <span class="nav__name">Vince Genodipa</span>
+        </a>
+        <nav class="nav__links" aria-label="Primary" data-nav-links>
+          <a href="#solutions">What I solve</a>
+          <a href="#case-studies">Case studies</a>
+          <a href="#products">Products</a>
+          <a href="#experience">Experience</a>
+          <a href="blog/">Blog</a>
+          <a href="#contact" class="nav__cta-mobile">Start a project</a>
+        </nav>
+        <a href="#contact" class="btn btn--sm btn--primary nav__cta" data-magnetic>Start a project</a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-nav-toggle>
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ============ HERO ============ -->
+      <section class="hero" aria-labelledby="hero-title">
+        <canvas class="hero__canvas" id="swarm" aria-hidden="true"></canvas>
+        <div class="agent-tags" aria-hidden="true" data-agent-tags></div>
+        <div class="hero__glow" aria-hidden="true"></div>
+
+        <div class="container hero__inner">
+          <p class="hero__status intro" style="--i: 0">
+            <span class="hero__avatar">
+              <img src="assets/profile.webp" alt="Vince Aaron Genodipa" width="640" height="640" data-preload />
+              <span class="dot dot--live" aria-hidden="true"></span>
+            </span>
+            Open to AI &amp; product engagements · Cebu, PH · Remote
+          </p>
+          <h1 id="hero-title" class="hero__title">
+            <span class="line"><span class="intro" style="--i: 1">I build <em>AI systems</em></span></span>
+            <span class="line"><span class="intro" style="--i: 2">that ship — and the</span></span>
+            <span class="line"><span class="intro" style="--i: 3">apps they live in.</span></span>
+          </h1>
+          <p class="hero__lead intro" style="--i: 4">
+            I'm <strong>Vince Aaron Genodipa</strong>, a software engineer with
+            <span class="experience-years">6</span>+ years across mobile, web and applied AI.
+            I design agent orchestration, semantic search, grounded AI assistants and governed
+            AI delivery pipelines, then ship them inside real iOS, Android and web products.
+          </p>
+          <div class="hero__actions intro" style="--i: 5">
+            <a href="#solutions" class="btn btn--primary" data-magnetic>
+              See what I solve
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+            <a href="#case-studies" class="btn btn--ghost" data-magnetic>View AI case studies</a>
+          </div>
+
+          <dl class="hero__stats intro" style="--i: 6">
+            <div>
+              <dt>Years shipping</dt>
+              <dd><span data-count="6" class="experience-years">6</span>+</dd>
+            </div>
+            <div>
+              <dt>Products shipped</dt>
+              <dd><span data-count="25">25</span>+</dd>
+            </div>
+            <div>
+              <dt>Faster app load</dt>
+              <dd><span data-count="70">70</span>%</dd>
+            </div>
+            <div>
+              <dt>Hacktoberfest 2025</dt>
+              <dd class="hero__award">Best Use of AI</dd>
+            </div>
+          </dl>
+        </div>
+
+        <p class="hero__hint" aria-hidden="true">
+          <span class="hero__hint-mouse"></span> Move to steer the agent swarm · click to dispatch
+        </p>
+      </section>
+
+      <!-- ============ LOGOS ============ -->
+      <section class="logos" aria-label="Clients and partners">
+        <p class="logos__label container">Teams and brands I've shipped for</p>
+        <div class="marquee">
+          <div class="marquee__track">
+            <ul class="marquee__list">
+              <li><img src="assets/SINGLIFE-LOGO.png" alt="Singlife" width="404" height="125" loading="lazy" data-preload /></li>
+              <li><img src="assets/RAFI-LOGO.png" alt="Ramon Aboitiz Foundation Inc." width="360" height="428" loading="lazy" data-preload /></li>
+              <li><img src="assets/RAFI-MFI-LOGO.webp" alt="RAFI Microfinance" width="240" height="240" loading="lazy" data-preload /></li>
+              <li><img src="assets/BLINDHEROS-LOGO.png" alt="Blind Heroes Worldwide" width="300" height="92" loading="lazy" data-preload /></li>
+              <li><img src="assets/DONALD-POLLOCK-LOGO.png" alt="Donald Pollock Publications" width="150" height="150" loading="lazy" data-preload /></li>
+              <li><img src="assets/MANHATAN-LOGO.png" alt="Manhattan Media Press" width="99" height="96" loading="lazy" data-preload /></li>
+              <li><img src="assets/METROSCREEN-FILMS-LOGO.png" alt="Metro Screen Films" width="1125" height="1125" loading="lazy" data-preload /></li>
+              <li><img src="assets/NOBLEWORKS-MEDIA-LOGO.png" alt="Noble Works Media" width="300" height="100" loading="lazy" data-preload /></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SOLUTIONS ============ -->
+      <section class="section" id="solutions" aria-labelledby="solutions-title">
+        <div class="container">
+          <header class="section__head section__head--portrait">
+            <div>
+              <p class="eyebrow" data-reveal>01 — What I solve</p>
+              <h2 id="solutions-title" class="section__title" data-reveal>
+                Problems I'm brought in to <em>fix</em>.
+              </h2>
+              <p class="section__lead" data-reveal>
+                I don't just write code to spec. I start with the business problem, then build the
+                smallest system that solves it reliably and leaves a trail your team can trust.
+              </p>
+            </div>
+            <figure class="portrait portrait--thinking" data-reveal>
+              <img src="assets/portrait-thinking.webp" alt="Vince Aaron Genodipa seated, hand on chin, thinking" width="575" height="585" loading="lazy" data-preload data-parallax="0.06" />
+              <figcaption class="portrait__chip portrait__chip--a"><span class="dot dot--live"></span>Problem first</figcaption>
+              <figcaption class="portrait__chip portrait__chip--b" aria-hidden="true">then the smallest system that works</figcaption>
+            </figure>
+          </header>
+
+          <div class="solutions">
+            <article class="solution" data-reveal data-tilt>
+              <div class="solution__top">
+                <span class="solution__num">01</span>
+                <span class="solution__tag">AI governance</span>
+              </div>
+              <h3>Your team uses AI to code, but nobody trusts what ships.</h3>
+              <p>
+                I turn ad-hoc prompting into a <strong>spec-driven AI SDLC</strong>: ticket → spec →
+                architecture → threat model → tested code → evidence-backed QC, with human approval
+                gates and no release until every artifact exists.
+              </p>
+              <p class="solution__proof"><span>Result</span> 15 skills provisioned org-wide · 3 approval gates · full paper trail</p>
+            </article>
+
+            <article class="solution" data-reveal data-tilt>
+              <div class="solution__top">
+                <span class="solution__num">02</span>
+                <span class="solution__tag">Search &amp; RAG</span>
+              </div>
+              <h3>Your users can't find answers buried in your own content.</h3>
+              <p>
+                I build <strong>semantic search</strong> and <strong>grounded AI assistants</strong> that
+                answer only from your data, cite every point, and understand loosely phrased questions
+                that keyword search misses.
+              </p>
+              <p class="solution__proof"><span>Result</span> Evidence-backed answers in seconds, on web and mobile</p>
+            </article>
+
+            <article class="solution" data-reveal data-tilt>
+              <div class="solution__top">
+                <span class="solution__num">03</span>
+                <span class="solution__tag">Agents</span>
+              </div>
+              <h3>Your workflows need people to babysit them.</h3>
+              <p>
+                I design <strong>agent orchestration</strong>: role-based agent swarms, routines and
+                self-auditing pipelines that pick up work, run checks, repair failures and report back
+                in plain language.
+              </p>
+              <p class="solution__proof"><span>Result</span> 18 apps built, audited &amp; deployed autonomously</p>
+            </article>
+
+            <article class="solution" data-reveal data-tilt>
+              <div class="solution__top">
+                <span class="solution__num">04</span>
+                <span class="solution__tag">Mobile &amp; web</span>
+              </div>
+              <h3>You need one product on iOS, Android and the web.</h3>
+              <p>
+                I ship cross-platform apps with <strong>React Native</strong>, <strong>React</strong>,
+                <strong>Xamarin</strong> and <strong>.NET</strong>, from first commit through App Store and
+                Google Play release, and lead the team doing it.
+              </p>
+              <p class="solution__proof"><span>Result</span> 20+ mobile &amp; web apps released · teams of 10+ led</p>
+            </article>
+
+            <article class="solution" data-reveal data-tilt>
+              <div class="solution__top">
+                <span class="solution__num">05</span>
+                <span class="solution__tag">Performance</span>
+              </div>
+              <h3>Your app is slow, and users quietly leave.</h3>
+              <p>
+                I profile and fix what matters, including pagination, caching and pre-fetching, then
+                instrument analytics so the next features are chosen by data, not opinion.
+              </p>
+              <p class="solution__proof"><span>Result</span> 70% faster load · +3% session retention · +10% enrollment</p>
+            </article>
+
+            <article class="solution" data-reveal data-tilt>
+              <div class="solution__top">
+                <span class="solution__num">06</span>
+                <span class="solution__tag">Growth</span>
+              </div>
+              <h3>Your website looks fine but doesn't bring in business.</h3>
+              <p>
+                I build fast, search-ready sites and lead-capture tooling, so visitors turn into
+                conversations and conversations into a tracked pipeline.
+              </p>
+              <p class="solution__proof"><span>Result</span> 10+ brand sites shipped · Lynkaro lead capture</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CASE STUDIES ============ -->
+      <section class="section section--alt" id="case-studies" aria-labelledby="cases-title">
+        <div class="container">
+          <header class="section__head">
+            <p class="eyebrow" data-reveal>02 — Enterprise AI case studies</p>
+            <h2 id="cases-title" class="section__title" data-reveal>
+              AI I built from <em>zero</em> inside a regulated industry.
+            </h2>
+            <p class="section__lead" data-reveal>
+              At my previous company, a healthcare information publisher serving clinicians across
+              Asia-Pacific, I spearheaded three AI initiatives. The company's name and branding are
+              removed; the demos below are faithful recreations.
+            </p>
+          </header>
+
+          <!-- Case 1: Clinical AI assistant -->
+          <article class="case" id="clinical-ai" aria-labelledby="case1-title">
+            <div class="case__text" data-reveal>
+              <p class="case__kicker"><span class="pill">Spearheaded · built from scratch</span> Web + mobile</p>
+              <h3 id="case1-title" class="case__title">Clinical AI Assistant</h3>
+              <p class="case__summary">
+                An all-in-one clinical assistant that answers doctors' questions using only the
+                company's own medical content: drugs, diseases, patient cases, clinical news,
+                conference reports and education courses. Doctors get one connected answer, written
+                the way a consultant talks to a colleague.
+              </p>
+              <ul class="checks">
+                <li><strong>Connected reasoning.</strong> Reads the drug monograph <em>and</em> the disease information, links them, and cites each point.</li>
+                <li><strong>Grounded, never guessed.</strong> Every answer draws only on the company's own data; semantic search finds it even when the question is loosely phrased.</li>
+                <li><strong>Tappable source cards</strong> open straight into the full monograph or article.</li>
+                <li><strong>Mobile:</strong> lives in the flagship app, remembers recent conversations and preferences on-device, adapts to 👍/👎 feedback.</li>
+                <li><strong>Web:</strong> references expand inline beside a live view of how each answer was found.</li>
+              </ul>
+              <p class="case__outcome">
+                <span>Outcome</span> On a ward round or at a desk, clinicians reach a confident,
+                evidence-backed answer in seconds.
+              </p>
+              <p class="case__more"><a class="link-arrow" href="case-studies/clinical-ai-assistant/">Read the full case study</a></p>
+            </div>
+
+            <div class="case__demo" data-reveal>
+              <div class="chat" data-chat>
+                <div class="chat__bar">
+                  <span class="chat__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="chat__title">Clinical AI Assistant</span>
+                  <button class="chat__replay" type="button" data-chat-replay aria-label="Replay demo">
+                    <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    Replay
+                  </button>
+                </div>
+                <div class="chat__body" data-chat-body aria-live="polite">
+                  <div class="msg msg--user" data-step="0">67-year-old female, CrCl 10, on sitagliptin</div>
+                  <div class="trace" data-step="1">
+                    <p class="trace__title">How this answer was found</p>
+                    <ol>
+                      <li data-trace><span class="trace__dot"></span>Parsed patient context: elderly · CrCl 10 mL/min · DPP-4 inhibitor</li>
+                      <li data-trace><span class="trace__dot"></span>Semantic search → <b>Drug monograph: Sitagliptin</b></li>
+                      <li data-trace><span class="trace__dot"></span>Semantic search → <b>Disease: Chronic kidney disease</b></li>
+                      <li data-trace><span class="trace__dot"></span>Connected renal-dosing guidance across both sources</li>
+                    </ol>
+                  </div>
+                  <div class="msg msg--ai" data-step="2">
+                    <p data-typing>
+                      A CrCl of 10 mL/min puts her in the severe renal impairment band, so sitagliptin
+                      needs a renal dose adjustment rather than the standard dose<sup>1</sup>. It's worth
+                      reviewing that alongside her overall CKD management and glycaemic targets<sup>2</sup>.
+                    </p>
+                    <div class="sources">
+                      <a class="source" href="#clinical-ai" tabindex="-1"><span class="source__n">1</span><span><b>Sitagliptin</b><small>Drug monograph · Renal impairment</small></span></a>
+                      <a class="source" href="#clinical-ai" tabindex="-1"><span class="source__n">2</span><span><b>Chronic kidney disease</b><small>Disease · Management</small></span></a>
+                    </div>
+                    <div class="feedback" aria-hidden="true"><span>👍</span><span>👎</span></div>
+                  </div>
+                </div>
+                <p class="chat__note">Illustrative recreation. Not clinical advice; brand and content removed.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 2: AI SDLC -->
+          <article class="case case--wide" id="ai-sdlc" aria-labelledby="case2-title">
+            <div class="case__text case__text--wide" data-reveal>
+              <p class="case__kicker"><span class="pill">Spearheaded · provisioned org-wide</span> Spec-driven development</p>
+              <h3 id="case2-title" class="case__title">AI SDLC: Jira ticket → <em>governed release</em></h3>
+              <p class="case__summary">
+                One command starts an orchestrator that takes a Jira ticket all the way to release, with
+                guardrails at every step. An adaptive clarification engine turns the ticket into a full
+                requirements spec. From there the pipeline produces architecture decision records,
+                Figma-to-code UI scaffolding, STRIDE-lite threat models, secure and fully tested code,
+                enforced observability, GrowthBook kill switches and evidence-backed QC.
+              </p>
+              <div class="sdlc-meta">
+                <code class="cmd"><span>$</span> /sdlc-orchestrator PROJ-1284</code>
+                <span class="chip chip--accent">9 stages</span>
+                <span class="chip chip--gate">3 human approval gates</span>
+                <span class="chip">Lite path for small fixes</span>
+              </div>
+            </div>
+
+            <div class="sdlc" data-sdlc data-reveal>
+              <div class="sdlc__toolbar">
+                <p class="sdlc__hint">Click a stage to inspect it, or run the pipeline.</p>
+                <button class="btn btn--sm btn--primary" type="button" data-sdlc-run>
+                  <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.8v10.4L13 8z" fill="currentColor" /></svg>
+                  Run pipeline
+                </button>
+              </div>
+              <div class="sdlc__track" data-sdlc-track role="list"></div>
+              <div class="sdlc__detail" data-sdlc-detail aria-live="polite"></div>
+            </div>
+
+            <div class="skills-board" data-reveal>
+              <div class="skills-board__head">
+                <h4>15 organization skills, provisioned to Claude</h4>
+                <p>Every stage leaves an auditable artifact, grounded in the real codebase.</p>
+              </div>
+              <div class="skills-board__grid">
+                <div class="skillset"><h5>Orchestration</h5><ul><li><span>sdlc-</span>orchestrator</li><li><span>sdlc-</span>jira-connector</li></ul></div>
+                <div class="skillset"><h5>Requirements</h5><ul><li><span>sdlc-</span>requirement-intelligence</li><li><span>sdlc-</span>effort-estimator</li></ul></div>
+                <div class="skillset"><h5>Design</h5><ul><li><span>sdlc-</span>design-to-code</li><li><span>sdlc-</span>architecture-planner</li></ul></div>
+                <div class="skillset"><h5>Build</h5><ul><li><span>sdlc-</span>code-execution</li><li><span>sdlc-</span>e2e-playwright</li></ul></div>
+                <div class="skillset"><h5>Security &amp; Ops</h5><ul><li><span>sdlc-</span>security-abuse-modeling</li><li><span>sdlc-</span>observability-enforcement</li></ul></div>
+                <div class="skillset"><h5>Quality</h5><ul><li><span>sdlc-</span>qc-lite</li><li><span>sdlc-</span>qc-guard</li></ul></div>
+                <div class="skillset"><h5>Anytime</h5><ul><li><span>sdlc-</span>code-auditor</li><li><span>sdlc-</span>retrospective</li><li><span>sdlc-</span>innovation-spike</li></ul></div>
+              </div>
+              <p class="case__outcome">
+                <span>Outcome</span> Faster delivery, fewer production surprises, and a complete paper
+                trail on every ticket. Three approval gates keep engineers in control, and nothing ships
+                with a gap.
+              </p>
+              <p class="case__more"><a class="link-arrow" href="case-studies/ai-sdlc/">Read the full case study</a></p>
+            </div>
+          </article>
+
+          <!-- Case 3: Semantic search -->
+          <article class="case case--reverse" id="semantic-search" aria-labelledby="case3-title">
+            <div class="case__text" data-reveal>
+              <p class="case__kicker"><span class="pill">Integration</span> Search infrastructure</p>
+              <h3 id="case3-title" class="case__title">AI Semantic Search</h3>
+              <p class="case__summary">
+                Clinicians rarely type the exact title of what they need. I integrated
+                embedding-based semantic search across the content library (drug monographs, diseases,
+                news, conference reports and courses) so a query matches on <em>meaning</em>, not
+                keywords.
+              </p>
+              <ul class="checks">
+                <li><strong>Understands intent:</strong> "kidney patient on a gliptin" finds the sitagliptin renal-dosing section.</li>
+                <li><strong>One index, every content type</strong>, ranked by relevance across drugs, diseases, news and education.</li>
+                <li><strong>The retrieval layer</strong> behind the Clinical AI Assistant, so answers stay grounded in first-party content.</li>
+              </ul>
+              <p class="case__outcome">
+                <span>Outcome</span> Loosely phrased questions still land on the right content, the
+                foundation for trustworthy AI answers.
+              </p>
+              <p class="case__more"><a class="link-arrow" href="case-studies/semantic-search/">Read the full case study</a></p>
+            </div>
+
+            <div class="case__demo" data-reveal>
+              <div class="vecspace" data-vec>
+                <div class="vecspace__queries" role="group" aria-label="Try a query">
+                  <button type="button" class="qchip is-active" data-q="0">kidney patient on a gliptin</button>
+                  <button type="button" class="qchip" data-q="1">new diabetes drug updates</button>
+                  <button type="button" class="qchip" data-q="2">learn renal prescribing</button>
+                </div>
+                <svg class="vecspace__svg" viewBox="0 0 520 340" role="img" aria-label="Embedding space showing a query matched to its nearest documents" data-vec-svg></svg>
+                <div class="vecspace__compare">
+                  <div><span class="label">Keyword search</span><b data-vec-kw>0 results</b></div>
+                  <div><span class="label">Semantic search</span><b class="accent" data-vec-sem>3 relevant</b></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- All case studies (each links to its own page under /case-studies/) -->
+          <div class="more-cases">
+            <div class="more-cases__head" data-reveal>
+              <h3>All case studies</h3>
+              <a class="btn btn--ghost btn--sm" href="case-studies/">Browse every case study</a>
+            </div>
+            <div class="listing listing--home">
+              <article class="listing-card" data-reveal>
+                <div class="listing-card__media"><img src="assets/work/zgnal-forge.webp" alt="Zgnal Forge: marketing intelligence engine" width="1200" height="750" loading="lazy" /></div>
+                <div class="listing-card__body">
+                  <p class="listing-card__kicker">Agents · Marketing intelligence</p>
+                  <h4>Zgnal Forge</h4>
+                  <p>A marketing intelligence engine that turns live demand into ad-ready decisions and never repeats an analysis.</p>
+                  <a class="link-arrow stretched" href="case-studies/zgnal-forge/">Read case study</a>
+                </div>
+              </article>
+              <article class="listing-card" data-reveal>
+                <div class="listing-card__media"><div class="cover" aria-hidden="true"><span>ticket → <b>release</b></span></div></div>
+                <div class="listing-card__body">
+                  <p class="listing-card__kicker">AI governance · SDLC</p>
+                  <h4>Spec-driven AI SDLC</h4>
+                  <p>15 skills and 3 approval gates that take a Jira ticket to a governed, fully evidenced release.</p>
+                  <a class="link-arrow stretched" href="case-studies/ai-sdlc/">Read case study</a>
+                </div>
+              </article>
+              <article class="listing-card" data-reveal>
+                <div class="listing-card__media"><div class="cover" aria-hidden="true"><span>cited <b>answers</b></span></div></div>
+                <div class="listing-card__body">
+                  <p class="listing-card__kicker">RAG · Web + mobile</p>
+                  <h4>Clinical AI Assistant</h4>
+                  <p>Connected, cited clinical answers drawn only from first-party content.</p>
+                  <a class="link-arrow stretched" href="case-studies/clinical-ai-assistant/">Read case study</a>
+                </div>
+              </article>
+              <article class="listing-card" data-reveal>
+                <div class="listing-card__media"><div class="cover" aria-hidden="true"><span>meaning &gt; <b>keywords</b></span></div></div>
+                <div class="listing-card__body">
+                  <p class="listing-card__kicker">Search infrastructure</p>
+                  <h4>AI Semantic Search</h4>
+                  <p>Embedding-based retrieval across drugs, diseases, news and courses.</p>
+                  <a class="link-arrow stretched" href="case-studies/semantic-search/">Read case study</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PRODUCTS ============ -->
+      <section class="section" id="products" aria-labelledby="products-title">
+        <div class="container">
+          <header class="section__head">
+            <p class="eyebrow" data-reveal>03 — Latest products</p>
+            <h2 id="products-title" class="section__title" data-reveal>
+              Things I've built and <em>run</em> myself.
+            </h2>
+            <p class="section__lead" data-reveal>
+              My own products are where I prove ideas before clients need them: an agent swarm with a
+              3D office, a live event platform already serving clients, and a studio that ships a new
+              app every day.
+            </p>
+          </header>
+
+          <!-- Featured: Workspace Master -->
+          <article class="product product--feature" data-reveal aria-labelledby="wm-title">
+            <div class="product__media" data-tilt data-tilt-max="4">
+              <div class="frame">
+                <div class="frame__bar"><i></i><i></i><i></i><span>Workspace Master · Office floor</span></div>
+                <img src="assets/work/workspace-master.webp" alt="Workspace Master 3D office floor: role-based AI agents at desks, a live Kanban wall and a routines board" width="1600" height="901" loading="lazy" data-preload />
+              </div>
+            </div>
+            <div class="product__body">
+              <p class="product__kicker"><span class="dot dot--live"></span> Agent orchestration · Agent swarm</p>
+              <h3 id="wm-title">Workspace Master</h3>
+              <p>
+                A command center for an AI agent swarm, rendered as a live 3D office floor. Each
+                worker's state comes from real data, and moving a card on the 3D Kanban wall moves it
+                on the real board.
+              </p>
+              <ul class="checks checks--compact">
+                <li>6 role-based agents: Chief of Staff, Product Owner, Engineer, Reviewer/QA, Analyst, Coach</li>
+                <li>Contractor bay for on-demand Claude Code sessions</li>
+                <li>Live Kanban (Ready → Running → Review → Blocked → Done) and scheduled routines</li>
+                <li>Orbit, Fly and "Walk as Vince" camera modes, plus a live floor feed and analytics</li>
+              </ul>
+              <div class="tags"><span>Multi-agent</span><span>Real-time 3D</span><span>Kanban automation</span><span>Claude Code</span></div>
+            </div>
+          </article>
+
+          <!-- Featured: EvenTidey (launched, with clients) -->
+          <article class="product product--feature product--reverse" data-reveal aria-labelledby="et-title">
+            <div class="product__media" data-tilt data-tilt-max="4">
+              <a class="frame frame--light" href="https://eventidey.com/" target="_blank" rel="noopener">
+                <div class="frame__bar"><i></i><i></i><i></i><span>eventidey.com</span></div>
+                <img src="assets/work/eventidey.webp" alt="EvenTidey homepage: One link for your entire event, with digital invitations, RSVP collection, QR check-in and a live photo wall" width="1200" height="750" loading="lazy" data-preload />
+              </a>
+            </div>
+            <div class="product__body">
+              <p class="product__kicker"><span class="dot dot--live"></span> Launched · serving clients</p>
+              <h3 id="et-title">EvenTidey</h3>
+              <p>
+                <em>One link for your entire event.</em> A SaaS platform for weddings, birthdays,
+                corporate events, graduations and reunions. It covers the whole event lifecycle, from
+                the first invite to the last photo, and organizers are already running live events on it.
+              </p>
+              <ul class="checks checks--compact">
+                <li>Themed digital invitations with RSVP collection, shared as a single link or QR code</li>
+                <li>QR check-in at the venue with real-time attendance tracking</li>
+                <li>Live photo wall: guest uploads appear instantly, then collect into a downloadable gallery</li>
+                <li>Credit-based pricing with 100 free credits, and unused credits returned if an event is cancelled</li>
+              </ul>
+              <div class="tags"><span>SaaS</span><span>Real-time</span><span>QR check-in</span><span>Payments &amp; credits</span></div>
+              <a class="link-arrow" href="https://eventidey.com/" target="_blank" rel="noopener">Visit eventidey.com</a>
+            </div>
+          </article>
+
+          <!-- Forge pipeline: Daily Forge → ForgeHub -->
+          <div class="forge">
+            <article class="product" data-reveal aria-labelledby="df-title">
+              <div class="product__media" data-tilt data-tilt-max="5">
+                <div class="frame frame--light">
+                  <div class="frame__bar"><i></i><i></i><i></i><span>dailyforge · Work board</span></div>
+                  <img src="assets/work/daily-forge.webp" alt="Daily Forge work board showing system online, recovered session, active project and 18 apps shipped" width="1600" height="787" loading="lazy" data-preload />
+                </div>
+              </div>
+              <div class="product__body">
+                <p class="product__kicker">Autonomous dev studio</p>
+                <h3 id="df-title">Daily Forge</h3>
+                <p>
+                  <em>A little progress. Every day.</em> An autonomous builder that takes an idea from
+                  the backlog, builds it, runs a 19-check automated review and a production end-to-end
+                  audit, repairs its own failures, then deploys and writes the launch post.
+                </p>
+                <div class="mini-stats">
+                  <div><b>18</b><span>apps shipped</span></div>
+                  <div><b>19</b><span>automated checks</span></div>
+                  <div><b>1/day</b><span>cadence</span></div>
+                </div>
+              </div>
+            </article>
+
+            <div class="forge__link" aria-hidden="true">
+              <span>ships to</span>
+              <svg viewBox="0 0 120 24" width="120" height="24"><path d="M2 12h112m-8-7 8 7-8 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </div>
+
+            <article class="product" data-reveal aria-labelledby="fh-title">
+              <div class="product__media" data-tilt data-tilt-max="5">
+                <a class="frame frame--light" href="https://forgehub.link/" target="_blank" rel="noopener">
+                  <div class="frame__bar"><i></i><i></i><i></i><span>forgehub.link</span></div>
+                  <img src="assets/work/forgehub.webp" alt="ForgeHub homepage: Small tools. Big headspace. A library of free browser tools" width="1200" height="750" loading="lazy" data-preload />
+                </a>
+              </div>
+              <div class="product__body">
+                <p class="product__kicker">Live product</p>
+                <h3 id="fh-title">ForgeHub</h3>
+                <p>
+                  <em>Small tools. Big headspace.</em> The public home for everything Daily Forge
+                  ships: 18 free tools that run entirely in your browser, from a JSON explorer and regex
+                  tester to image compression and a subnet calculator. No sign-ups, no uploads, and your
+                  data stays in your tab.
+                </p>
+                <div class="tags"><span>100% client-side</span><span>Privacy-first</span><span>llms.txt + Atom feed</span></div>
+                <a class="link-arrow" href="https://forgehub.link/" target="_blank" rel="noopener">Visit forgehub.link</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Smaller products -->
+          <div class="product-grid">
+            <article class="card-product" data-reveal data-tilt aria-labelledby="qa-title">
+              <a class="card-product__media" href="https://quizattack.app/" target="_blank" rel="noopener" tabindex="-1">
+                <img src="assets/work/quizattack.webp" alt="Quiz Attack sign-in screen" width="1200" height="750" loading="lazy" data-preload />
+                <span class="badge">🏆 Best Use of AI</span>
+              </a>
+              <div class="card-product__body">
+                <h3 id="qa-title">Quiz Attack</h3>
+                <p>1v1 quiz battles powered by AI-generated lectures and quizzes. Winner, Best Use of AI at Hacktoberfest 2025 (Cebu).</p>
+                <div class="tags"><span>React</span><span>Firebase</span><span>Gemini</span></div>
+                <div class="card-product__links">
+                  <a class="link-arrow" href="https://quizattack.app/" target="_blank" rel="noopener">Visit</a>
+                  <a class="link-arrow" href="assets/Vince%20Aaron%20Genodipa%20-%20Best%20Use%20of%20AI.pdf" target="_blank" rel="noopener">Certificate</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="card-product" data-reveal data-tilt aria-labelledby="ly-title">
+              <a class="card-product__media" href="https://lynkaro.me/" target="_blank" rel="noopener" tabindex="-1">
+                <img src="assets/work/lynkaro.webp" alt="Lynkaro homepage: Manage leads and grow your network" width="1200" height="750" loading="lazy" data-preload />
+              </a>
+              <div class="card-product__body">
+                <h3 id="ly-title">Lynkaro</h3>
+                <p>Free lead capture and pipeline tracking for professionals: organize contacts, follow up, close faster. It also powers the contact form on this page.</p>
+                <div class="tags"><span>SaaS</span><span>CRM</span><span>React</span></div>
+                <div class="card-product__links"><a class="link-arrow" href="https://lynkaro.me/" target="_blank" rel="noopener">Visit</a></div>
+              </div>
+            </article>
+
+            <article class="card-product" data-reveal data-tilt aria-labelledby="em-title">
+              <a class="card-product__media" href="https://empryn.net/" target="_blank" rel="noopener" tabindex="-1">
+                <img src="assets/work/empryn.webp" alt="Empryn homepage: Your Business. Digitally Printed." width="1200" height="750" loading="lazy" data-preload />
+              </a>
+              <div class="card-product__body">
+                <h3 id="em-title">Empryn</h3>
+                <p><em>Your business. Digitally printed.</em> My studio for helping businesses build and grow their digital presence.</p>
+                <div class="tags"><span>Studio</span><span>Web</span></div>
+                <div class="card-product__links"><a class="link-arrow" href="https://empryn.net/" target="_blank" rel="noopener">Visit</a></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ EXPERIENCE ============ -->
+      <section class="section section--alt" id="experience" aria-labelledby="exp-title">
+        <div class="container">
+          <header class="section__head">
+            <p class="eyebrow" data-reveal>04 — Experience</p>
+            <h2 id="exp-title" class="section__title" data-reveal>Where I've delivered.</h2>
+          </header>
+
+          <ol class="timeline">
+            <li class="role" data-reveal>
+              <div class="role__when">Oct 2023 — 2026</div>
+              <div class="role__body">
+                <h3>Mobile Developer · AI Initiatives</h3>
+                <p class="role__org">Healthcare information company · Asia-Pacific</p>
+                <ul>
+                  <li><strong>Spearheaded and built from scratch</strong> the company's Clinical AI Assistant for web and mobile.</li>
+                  <li><strong>Spearheaded spec-driven development:</strong> designed the AI SDLC and provisioned 15 skills to the organization.</li>
+                  <li>Integrated <strong>AI semantic search</strong> across the clinical content library.</li>
+                  <li>Cut app load time by <strong>70%</strong> with pagination, data caching and pre-fetching.</li>
+                  <li>Contributed to <strong>+3% session retention</strong> and <strong>+10% course enrollment</strong> in the Philippines and Singapore.</li>
+                  <li>Shipped ad-banner revenue features and Google Analytics instrumentation behind 3+ data-driven features, across two React Native apps.</li>
+                </ul>
+                <div class="tags"><span>AI / RAG</span><span>Semantic search</span><span>Claude</span><span>React Native</span><span>GA</span></div>
+              </div>
+            </li>
+
+            <li class="role" data-reveal>
+              <div class="role__when">Dec 2022 — Present</div>
+              <div class="role__body">
+                <h3>Team Lead · Senior Application Developer</h3>
+                <p class="role__org">BytePulse IT Solutions</p>
+                <ul>
+                  <li>Lead delivery across a portfolio of business mobile and web solutions.</li>
+                  <li>Shipped <strong>7 React Native</strong> and <strong>2 Xamarin</strong> apps, <strong>2 .NET APIs</strong>, and <strong>2 React/TSX web apps</strong> integrated with Microsoft Teams.</li>
+                  <li>Built and deployed 5 WordPress sites (Elementor, SiteGround).</li>
+                </ul>
+                <div class="tags"><span>Leadership</span><span>.NET</span><span>React Native</span><span>Xamarin</span><span>React</span></div>
+              </div>
+            </li>
+
+            <li class="role" data-reveal>
+              <div class="role__when">Jul 2022</div>
+              <div class="role__body">
+                <h3>Mobile Developer Consultant</h3>
+                <p class="role__org">RedCoreSolutions (contract) · Singlife Plan &amp; Protect PH</p>
+                <ul>
+                  <li>Designed and built iOS and Android features for an insurance app, working with backend and UX teams.</li>
+                  <li>Owned performance, cross-platform parity and App Store / Google Play releases.</li>
+                </ul>
+                <div class="tags"><span>React Native</span><span>iOS</span><span>Android</span></div>
+              </div>
+            </li>
+
+            <li class="role" data-reveal>
+              <div class="role__when">Feb 2022</div>
+              <div class="role__body">
+                <h3>Mobile Developer · Team Lead, Full Stack</h3>
+                <p class="role__org">Convrtx (contract) · Canco, MEME, GOWild, Fitness apps</p>
+                <ul>
+                  <li>Led a team of <strong>10+</strong> building 4 React Native apps, React/TSX landing pages and a Node.js admin dashboard.</li>
+                  <li>Social auth (Facebook, Twitter, Google) and Firebase auth, messaging and storage.</li>
+                </ul>
+                <div class="tags"><span>Leadership</span><span>React Native</span><span>Node.js</span><span>Firebase</span></div>
+              </div>
+            </li>
+
+            <li class="role" data-reveal>
+              <div class="role__when">Feb 2022</div>
+              <div class="role__body">
+                <h3>Xamarin Apps · Client Project</h3>
+                <p class="role__org">Ramon Aboitiz Foundation Inc. · CashHandler, AIMS, Tagbalay apps</p>
+                <ul>
+                  <li>Cash-flow reports as PDF and Excel, offline storage, and API data consolidation and sync.</li>
+                  <li>Microsoft Graph authentication and Xamarin CI/CD on Azure DevOps.</li>
+                </ul>
+                <div class="tags"><span>Xamarin</span><span>Azure DevOps</span><span>MS Graph</span></div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ CLIENT SITES ============ -->
+      <section class="section" id="client-work" aria-labelledby="client-title">
+        <div class="container">
+          <header class="section__head section__head--row">
+            <div>
+              <p class="eyebrow" data-reveal>05 — Client web builds</p>
+              <h2 id="client-title" class="section__title" data-reveal>Brand sites for authors, publishers &amp; agencies.</h2>
+            </div>
+            <p class="section__lead" data-reveal>Fast, content-led WordPress builds focused on book launches, catalogs and lead capture.</p>
+          </header>
+
+          <ul class="sites">
+            <li class="site" data-reveal><a href="https://joannelawrencebooks.com/" target="_blank" rel="noopener"><img src="assets/work/joannelawrence.webp" alt="Joanne Lawrence Books website" width="1200" height="750" loading="lazy" data-preload /><span class="site__meta"><b>Joanne Lawrence Books</b><small>Author platform</small></span></a></li>
+            <li class="site" data-reveal><a href="https://globalegacy.us/" target="_blank" rel="noopener"><img src="assets/work/globalegacy.webp" alt="Global Legacy website" width="1200" height="750" loading="lazy" data-preload /><span class="site__meta"><b>Global Legacy</b><small>Consulting</small></span></a></li>
+            <li class="site" data-reveal><a href="https://lithouse.agency/" target="_blank" rel="noopener"><img src="assets/work/lithouse.webp" alt="Lithouse Agency website" width="1200" height="750" loading="lazy" data-preload /><span class="site__meta"><b>Lithouse Agency</b><small>Literary agency</small></span></a></li>
+            <li class="site" data-reveal><a href="https://shelliegreenbakernovels.com/" target="_blank" rel="noopener"><img src="assets/work/shelliegreenbaker.webp" alt="Shellie Greenbaker Novels website" width="1200" height="750" loading="lazy" data-preload /><span class="site__meta"><b>Shellie Greenbaker Novels</b><small>Author platform</small></span></a></li>
+            <li class="site" data-reveal><a href="https://donaldpollockpublications.com/" target="_blank" rel="noopener"><img src="assets/work/donaldpollock.webp" alt="Donald Pollock Publications website" width="1200" height="750" loading="lazy" data-preload /><span class="site__meta"><b>Donald Pollock Publications</b><small>Publisher</small></span></a></li>
+            <li class="site" data-reveal><a href="https://crown888press.com/" target="_blank" rel="noopener"><img src="assets/work/crown888.webp" alt="Crown 888 Press website" width="1200" height="750" loading="lazy" data-preload /><span class="site__meta"><b>Crown 888 Press</b><small>Boutique publisher</small></span></a></li>
+            <li class="site" data-reveal><a href="https://nobleworksmedia.com/" target="_blank" rel="noopener"><img src="assets/work/nobleworks.webp" alt="Noble Works Media website" width="1200" height="750" loading="lazy" data-preload /><span class="site__meta"><b>Noble Works Media</b><small>Creative media</small></span></a></li>
+            <li class="site site--archived" data-reveal><div><img src="assets/work/metroscreen.webp" alt="Metro Screen Films website (archived)" width="1200" height="750" loading="lazy" data-preload /><span class="site__meta"><b>Metro Screen Films</b><small>Film studio · archived</small></span></div></li>
+            <li class="site site--archived" data-reveal><div><img src="assets/work/blindheroes.webp" alt="Blind Heroes Worldwide website (archived)" width="1200" height="750" loading="lazy" data-preload /><span class="site__meta"><b>Blind Heroes Worldwide</b><small>Nonprofit · archived</small></span></div></li>
+            <li class="site site--archived" data-reveal><div><img src="assets/work/manhattanmedia.webp" alt="Manhattan Media Press website (archived)" width="1200" height="750" loading="lazy" data-preload /><span class="site__meta"><b>Manhattan Media Press</b><small>Publisher · archived</small></span></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ STACK + ABOUT ============ -->
+      <section class="section section--alt" id="about" aria-labelledby="about-title">
+        <div class="container about">
+          <div class="about__intro">
+            <p class="eyebrow" data-reveal>06 — About</p>
+            <h2 id="about-title" class="section__title" data-reveal>Engineer first. <em>Outcome</em>-obsessed.</h2>
+            <div class="about__person" data-reveal>
+              <div>
+                <p class="about__name">Vince Aaron Genodipa</p>
+                <p class="about__loc">Cebu, Philippines · works remotely worldwide</p>
+              </div>
+            </div>
+            <div class="about__copy" data-reveal>
+              <p>
+                I started in cross-platform mobile and grew into leading teams, then into building AI
+                systems that teams actually trust. The thread through all of it: understand the problem,
+                ship the smallest thing that solves it, and measure whether it did.
+              </p>
+              <p>
+                I write clean, maintainable code, document decisions, and leave every system easier for
+                the next engineer, whether that next engineer is a person or an agent.
+              </p>
+            </div>
+            <div class="edu" data-reveal>
+              <p class="edu__deg">BS Information Technology · <em>Magna Cum Laude</em></p>
+              <p class="edu__school">Cebu Technological University, Argao Campus</p>
+              <ul class="edu__honors">
+                <li>Programmer of the Year</li>
+                <li>Best Capstone Project</li>
+                <li>Social Responsibility &amp; Civic Engagement (ROTC)</li>
+                <li>Best Use of AI · Hacktoberfest 2025</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="about__side">
+          <figure class="portrait portrait--laptop" data-reveal>
+            <img src="assets/portrait-laptop.webp" alt="Vince Aaron Genodipa holding a laptop" width="577" height="611" loading="lazy" data-preload data-parallax="0.05" />
+            <figcaption class="portrait__chip portrait__chip--a"><span><b class="experience-years">6</b>+ years shipping</span></figcaption>
+            <figcaption class="portrait__chip portrait__chip--b"><span class="dot dot--live"></span>Cebu, PH · remote</figcaption>
+          </figure>
+          <div class="stack" data-reveal>
+            <h3 class="stack__title">Toolkit</h3>
+            <div class="stack__group">
+              <h4>AI &amp; agents</h4>
+              <ul><li>Claude &amp; Claude Code skills</li><li>Agent orchestration</li><li>Semantic / vector search</li><li>RAG &amp; grounded answers</li><li>Google Gemini</li><li>Spec-driven development</li></ul>
+            </div>
+            <div class="stack__group">
+              <h4>Mobile</h4>
+              <ul><li>React Native (Expo &amp; CLI)</li><li>Xamarin (.NET, XAML)</li><li>iOS &amp; Android</li><li>App Store &amp; Google Play</li></ul>
+            </div>
+            <div class="stack__group">
+              <h4>Web &amp; backend</h4>
+              <ul><li>TypeScript / JavaScript</li><li>React</li><li>.NET APIs</li><li>Node.js</li><li>Firebase</li><li>WordPress / Elementor</li></ul>
+            </div>
+            <div class="stack__group">
+              <h4>Delivery &amp; quality</h4>
+              <ul><li>Playwright E2E</li><li>GrowthBook flags</li><li>Azure DevOps CI/CD</li><li>Cloudflare</li><li>Jira &amp; Figma</li><li>Google Analytics</li></ul>
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="container faq">
+          <header class="section__head">
+            <p class="eyebrow" data-reveal>07 — FAQ</p>
+            <h2 id="faq-title" class="section__title" data-reveal>Quick answers.</h2>
+          </header>
+          <div class="faq__list">
+            <details data-reveal open>
+              <summary>What does Vince Aaron Genodipa do?</summary>
+              <p>I'm a Cebu-based software engineer who builds AI systems and the products around them: agent orchestration, semantic search, retrieval-grounded AI assistants, governed AI delivery pipelines, and cross-platform iOS, Android and web apps.</p>
+            </details>
+            <details data-reveal>
+              <summary>What AI systems have you built?</summary>
+              <p>A clinical AI assistant for web and mobile that answers from a publisher's own content with cited sources; semantic search integrations; a spec-driven AI SDLC of 15 skills that takes a Jira ticket to a governed release; Workspace Master, an agent-swarm orchestration command center; and Daily Forge, an autonomous studio that has shipped 18 apps to ForgeHub.</p>
+            </details>
+            <details data-reveal>
+              <summary>What is a spec-driven AI SDLC?</summary>
+              <p>It's a delivery pipeline where AI agents write the requirements spec <em>first</em>, then produce architecture decision records, threat models, tested code, observability and QC evidence, with human approval gates in between. Release is blocked until every required artifact exists, so nothing ships with a gap.</p>
+            </details>
+            <details data-reveal>
+              <summary>Are you available for freelance, contract or full-time work?</summary>
+              <p>Yes. I take on AI, mobile and web engagements, working remotely from Cebu, Philippines. Email <a href="mailto:vagenodipa@gmail.com">vagenodipa@gmail.com</a> or use the form below.</p>
+            </details>
+            <details data-reveal>
+              <summary>Which technologies do you work with?</summary>
+              <p>Claude and Claude Code skills, Google Gemini, semantic/vector search, React Native, React, TypeScript, .NET, Xamarin, Firebase, Playwright, Cloudflare, Azure DevOps, Jira, Figma and GrowthBook.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <div class="container contact__inner">
+          <div class="contact__copy">
+            <p class="eyebrow" data-reveal>08 — Contact</p>
+            <h2 id="contact-title" class="contact__title" data-reveal>
+              Have a problem <em>worth solving?</em>
+            </h2>
+            <p class="section__lead" data-reveal>
+              Tell me what's slow, manual or unreliable. I'll reply with how I'd approach it, usually
+              within one business day.
+            </p>
+            <div class="contact__actions" data-reveal>
+              <a class="btn btn--primary btn--lg" href="mailto:vagenodipa@gmail.com?subject=Project%20inquiry" data-magnetic>vagenodipa@gmail.com</a>            </div>
+            <div class="contact__me">
+              <figure class="portrait portrait--front" data-reveal>
+                <img src="assets/portrait-front.webp" alt="Vince Aaron Genodipa facing the camera" width="646" height="702" loading="lazy" data-preload data-parallax="0.04" />
+              </figure>
+              <ul class="contact__facts" data-reveal>
+                <li><span>Based in</span>Cebu, Philippines (UTC+8)</li>
+                <li><span>Works</span>Remote · async-friendly</li>
+                <li><span>Replies</span>Within one business day</li>
+                <li><span>Code</span><a href="https://github.com/EdocEdoc" target="_blank" rel="noopener">github.com/EdocEdoc</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="contact__form" data-reveal>
+            <iframe data-src="https://vagenodipa.lynkaro.me/" title="Contact form" loading="lazy"></iframe>
+            <p class="contact__credit">Form powered by <a href="https://lynkaro.me/" target="_blank" rel="noopener">Lynkaro</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p>© <span data-year>2026</span> Vince Aaron Genodipa. Built by hand: no framework, one WebGL scene.</p>
+        <nav aria-label="Footer">
+          <a href="#solutions">What I solve</a>
+          <a href="case-studies/">Case studies</a>
+          <a href="blog/">Blog</a>
+          <a href="#faq">FAQ</a>
+          <a href="llms.txt">llms.txt</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
 </html>
