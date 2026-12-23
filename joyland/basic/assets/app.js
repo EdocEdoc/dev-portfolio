@@ -19,7 +19,11 @@
   }
   function drop(p, l) { items = items.filter(i => !same(i, p, l)); save(); say(`${p}, ${l} removed`); }
 
-  const label = b => { const v = b.closest('.grp')?.querySelector('[data-variants] :checked'); return (v ? v.value + ', ' : '') + b.dataset.l; };
+  const label = b => {
+    const g = b.closest('.grp'), v = g?.querySelector('[data-variants] :checked'), n = g?.querySelector('[data-lengths]:not([hidden]) :checked');
+    return (v ? v.value + ', ' : '') + b.dataset.l + (n ? ', ' + n.value : '');
+  };
+  const lengths = () => $$('[data-lengths]').forEach(d => { d.hidden = d.closest('.grp').querySelector('[data-variants] :checked').value !== d.dataset.lengths; });
   function paint() {
     $$('[data-count]').forEach(e => { e.textContent = items.length; });
     $$('button[data-p]').forEach(b => b.setAttribute('aria-pressed', has(b.dataset.p, label(b))));
@@ -31,7 +35,9 @@
     const p = b.dataset.p, l = label(b);
     has(p, l) ? drop(p, l) : add(p, l, { kg: +b.dataset.kg || null, u: b.dataset.u });
   });
-  $$('[data-variants]').forEach(f => f.addEventListener('change', paint));
+  $$('[data-variants], [data-lengths]').forEach(f => f.addEventListener('change', () => { lengths(); paint(); }));
+  addEventListener('pageshow', () => { lengths(); paint(); }); // the browser may restore an earlier choice
+  lengths();
 
   /* Menu */
   const menu = $('.menu'), nav = $('#nav');
