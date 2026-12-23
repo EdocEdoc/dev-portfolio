@@ -10,7 +10,7 @@
     />
     <meta name="author" content="Vince Aaron Genodipa" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#08080a" />
+    <meta name="theme-color" content="#020807" />
     <meta name="color-scheme" content="dark" />
     <link rel="canonical" href="https://edocedoc.github.io/dev-portfolio/case-studies/clinical-ai-assistant/" />
     <meta property="og:type" content="article" />
@@ -22,11 +22,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
+    <link rel="preload" href="../../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../../styles.css" />
-    <script>document.documentElement.classList.add("js");</script>
+    <link rel="stylesheet" href="../../cosmos.css" />
     <script src="../../js/main.js" defer></script>
     <script type="application/ld+json">
       {
@@ -56,37 +54,33 @@
     </script>
   </head>
 
-  <body>
-    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <body class="cosmos">
+    <a class="skip" href="#main">Skip to content</a>
 
     <header class="nav" data-nav>
       <div class="nav__inner container">
-        <a href="../../" class="nav__brand" aria-label="Vince Aaron Genodipa — home">
-          <span class="nav__logo" aria-hidden="true">VG</span>
-          <span class="nav__name">Vince Genodipa</span>
-        </a>
-        <nav class="nav__links" aria-label="Primary" data-nav-links>
-          <a href="../../#solutions">What I solve</a>
+        <a href="../../" class="nav__brand">Vince Genodipa</a>
+        <nav class="nav__links" id="menu" aria-label="Primary" data-nav-links>
+          <a href="../../#solutions">What I fix</a>
           <a href="../" class="is-active">Case studies</a>
           <a href="../../#products">Products</a>
           <a href="../../#experience">Experience</a>
           <a href="../../blog/">Blog</a>
           <a href="../../#contact" class="nav__cta-mobile">Start a project</a>
         </nav>
-        <a href="../../#contact" class="btn btn--sm btn--primary nav__cta" data-magnetic>Start a project</a>
-        <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Open menu" data-nav-toggle><span></span><span></span></button>
+        <a href="../../#contact" class="btn btn--sm btn--primary nav__cta">Start a project</a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-nav-toggle><span></span><span></span></button>
       </div>
     </header>
 
-    <main class="page">
+    <main class="page" id="main">
       <div class="container">
         <nav class="crumbs" aria-label="Breadcrumb">
           <a href="../../">Home</a><span class="sep">/</span><a href="../">Case studies</a><span class="sep">/</span><span aria-current="page">Clinical AI Assistant</span>
         </nav>
 
         <header class="page-hero">
-          <p class="eyebrow">Case study · RAG · Web + mobile</p>
-          <h1 class="page-hero__title">A clinical AI assistant that answers like a consultant and <em>cites like a librarian.</em></h1>
+          <h1 class="page-hero__title">A clinical AI assistant that answers like a consultant and cites like a librarian.</h1>
           <p class="page-hero__lead">
             I spearheaded and built from scratch an all-in-one clinical assistant for a healthcare
             information publisher. Doctors ask in plain language and get one connected,
@@ -121,38 +115,32 @@
             <div class="breakout">
               <div class="chat" data-chat>
                 <div class="chat__bar">
-                  <span class="chat__dots" aria-hidden="true"><i></i><i></i><i></i></span>
                   <span class="chat__title">Clinical AI Assistant</span>
-                  <button class="chat__replay" type="button" data-chat-replay aria-label="Replay demo">
-                    <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  <button class="chat__replay" type="button" data-chat-replay>
+                    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 1.5v3.6H10" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
                     Replay
                   </button>
                 </div>
-                <div class="chat__body" data-chat-body aria-live="polite">
-                  <div class="msg msg--user" data-step="0">67-year-old female, CrCl 10, on sitagliptin</div>
-                  <div class="trace" data-step="1">
+                <div class="chat__body">
+                  <div class="msg msg--user" data-step>67-year-old female, CrCl 10, on sitagliptin</div>
+                  <div class="trace" data-step>
                     <p class="trace__title">How this answer was found</p>
                     <ol>
-                      <li data-trace><span class="trace__dot"></span>Parsed patient context: elderly · CrCl 10 mL/min · DPP-4 inhibitor</li>
-                      <li data-trace><span class="trace__dot"></span>Semantic search → <b>Drug monograph: Sitagliptin</b></li>
-                      <li data-trace><span class="trace__dot"></span>Semantic search → <b>Disease: Chronic kidney disease</b></li>
-                      <li data-trace><span class="trace__dot"></span>Connected renal-dosing guidance across both sources</li>
+                      <li data-trace><span class="trace__dot"></span><span>Read the patient: elderly, CrCl 10 mL/min, DPP-4 inhibitor</span></li>
+                      <li data-trace><span class="trace__dot"></span><span>Found drug monograph: <b>Sitagliptin</b></span></li>
+                      <li data-trace><span class="trace__dot"></span><span>Found disease page: <b>Chronic kidney disease</b></span></li>
+                      <li data-trace><span class="trace__dot"></span><span>Connected renal-dosing guidance across both</span></li>
                     </ol>
                   </div>
-                  <div class="msg msg--ai" data-step="2">
-                    <p data-typing>
-                      A CrCl of 10 mL/min puts her in the severe renal impairment band, so sitagliptin
-                      needs a renal dose adjustment rather than the standard dose<sup>1</sup>. It's worth
-                      reviewing that alongside her overall CKD management and glycaemic targets<sup>2</sup>.
-                    </p>
+                  <div class="msg msg--ai" data-step>
+                    <p data-typing>A CrCl of 10 mL/min puts her in the severe renal impairment band, so sitagliptin needs a renal dose adjustment rather than the standard dose<sup>1</sup>. It's worth reviewing that alongside her overall CKD management and glycaemic targets<sup>2</sup>.</p>
                     <div class="sources">
-                      <a class="source" href="#demo" tabindex="-1"><span class="source__n">1</span><span><b>Sitagliptin</b><small>Drug monograph · Renal impairment</small></span></a>
-                      <a class="source" href="#demo" tabindex="-1"><span class="source__n">2</span><span><b>Chronic kidney disease</b><small>Disease · Management</small></span></a>
+                      <div class="source"><span class="source__n">1</span><span><b>Sitagliptin</b><small>Renal impairment</small></span></div>
+                      <div class="source"><span class="source__n">2</span><span><b>Chronic kidney disease</b><small>Management</small></span></div>
                     </div>
-                    <div class="feedback" aria-hidden="true"><span>👍</span><span>👎</span></div>
                   </div>
                 </div>
-                <p class="chat__note">Illustrative recreation. Not clinical advice; brand and content removed.</p>
+                <p class="chat__note">Illustrative recreation. Not clinical advice.</p>
               </div>
             </div>
             <ol>
@@ -166,7 +154,7 @@
             <h3>Mobile</h3>
             <p>
               It lives inside the company's flagship app, remembers recent conversations and preferences
-              on the device, and adapts to 👍 / 👎 feedback.
+              on the device, and adapts to thumbs-up and thumbs-down feedback.
             </p>
             <h3>Web</h3>
             <p>
@@ -179,7 +167,7 @@
               <li><strong>First-party only:</strong> every answer draws only on the publisher's own data.</li>
               <li><strong>Visible provenance:</strong> each claim maps to a source the clinician can open.</li>
               <li><strong>Transparent retrieval:</strong> the "how this answer was found" trace shows what was searched and why.</li>
-              <li><strong>Feedback loop:</strong> 👍 / 👎 signals flow back to improve relevance.</li>
+              <li><strong>Feedback loop:</strong> thumbs-up and thumbs-down signals flow back to improve relevance.</li>
             </ul>
 
             <h2 id="outcome">Outcome</h2>
@@ -204,13 +192,13 @@
         </div>
 
         <nav class="pager" aria-label="More case studies">
-          <a href="../ai-sdlc/"><small>← Previous</small><b>Spec-driven AI SDLC</b></a>
-          <a class="next" href="../semantic-search/"><small>Next case study →</small><b>AI Semantic Search</b></a>
+          <a href="../ai-sdlc/"><small>Previous</small><b>Spec-driven AI SDLC</b></a>
+          <a class="next" href="../semantic-search/"><small>Next case study</small><b>AI Semantic Search</b></a>
         </nav>
 
-        <section class="cta-band" aria-label="Contact">
-          <h2>Want an assistant that answers from <em>your</em> content?</h2>
-          <a class="btn btn--primary btn--lg" href="../../#contact" data-magnetic>Start a project</a>
+        <section class="cta-band on-sea" aria-label="Contact">
+          <h2>Want an assistant that answers from your content?</h2>
+          <a class="btn btn--primary btn--lg" href="../../#contact">Start a project</a>
         </section>
       </div>
     </main>

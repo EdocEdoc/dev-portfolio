@@ -16,7 +16,7 @@
     <meta name="description" content="TODO one or two sentences: the problem, what was built, the outcome." />
     <meta name="author" content="Vince Aaron Genodipa" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#08080a" />
+    <meta name="theme-color" content="#020807" />
     <meta name="color-scheme" content="dark" />
     <link rel="canonical" href="https://edocedoc.github.io/dev-portfolio/case-studies/TODO-slug/" />
     <meta property="og:type" content="article" />
@@ -28,11 +28,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
+    <link rel="preload" href="../../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../../styles.css" />
-    <script>document.documentElement.classList.add("js");</script>
+    <link rel="stylesheet" href="../../cosmos.css" />
     <script src="../../js/main.js" defer></script>
     <script type="application/ld+json">
       {
@@ -61,37 +59,33 @@
     </script>
   </head>
 
-  <body>
-    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <body class="cosmos">
+    <a class="skip" href="#main">Skip to content</a>
 
     <header class="nav" data-nav>
       <div class="nav__inner container">
-        <a href="../../" class="nav__brand" aria-label="Vince Aaron Genodipa — home">
-          <span class="nav__logo" aria-hidden="true">VG</span>
-          <span class="nav__name">Vince Genodipa</span>
-        </a>
-        <nav class="nav__links" aria-label="Primary" data-nav-links>
-          <a href="../../#solutions">What I solve</a>
+        <a href="../../" class="nav__brand">Vince Genodipa</a>
+        <nav class="nav__links" id="menu" aria-label="Primary" data-nav-links>
+          <a href="../../#solutions">What I fix</a>
           <a href="../" class="is-active">Case studies</a>
           <a href="../../#products">Products</a>
           <a href="../../#experience">Experience</a>
           <a href="../../blog/">Blog</a>
           <a href="../../#contact" class="nav__cta-mobile">Start a project</a>
         </nav>
-        <a href="../../#contact" class="btn btn--sm btn--primary nav__cta" data-magnetic>Start a project</a>
-        <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Open menu" data-nav-toggle><span></span><span></span></button>
+        <a href="../../#contact" class="btn btn--sm btn--primary nav__cta">Start a project</a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-nav-toggle><span></span><span></span></button>
       </div>
     </header>
 
-    <main class="page">
+    <main class="page" id="main">
       <div class="container">
         <nav class="crumbs" aria-label="Breadcrumb">
           <a href="../../">Home</a><span class="sep">/</span><a href="../">Case studies</a><span class="sep">/</span><span aria-current="page">TODO Title</span>
         </nav>
 
         <header class="page-hero">
-          <p class="eyebrow">Case study · TODO category</p>
-          <h1 class="page-hero__title">TODO headline with an <em>accent phrase.</em></h1>
+          <h1 class="page-hero__title">TODO headline with an accent phrase.</h1>
           <p class="page-hero__lead">TODO two or three sentences: who it was for and what changed.</p>
         </header>
 
@@ -103,9 +97,8 @@
         </dl>
 
         <!-- Optional screenshot. Delete if not needed. -->
-        <figure class="page-figure" data-reveal>
+        <figure class="page-figure">
           <div class="frame">
-            <div class="frame__bar"><i></i><i></i><i></i><span>TODO-domain.com</span></div>
             <img src="../../assets/work/TODO.webp" alt="TODO describe the screenshot" width="1200" height="750" />
           </div>
         </figure>
@@ -143,13 +136,13 @@
         </div>
 
         <nav class="pager" aria-label="More case studies">
-          <a href="../TODO-previous/"><small>← Previous</small><b>TODO previous title</b></a>
-          <a class="next" href="../TODO-next/"><small>Next case study →</small><b>TODO next title</b></a>
+          <a href="../TODO-previous/"><small>Previous</small><b>TODO previous title</b></a>
+          <a class="next" href="../TODO-next/"><small>Next case study</small><b>TODO next title</b></a>
         </nav>
 
-        <section class="cta-band" aria-label="Contact">
-          <h2>TODO a question your reader has, with an <em>accent.</em></h2>
-          <a class="btn btn--primary btn--lg" href="../../#contact" data-magnetic>Start a project</a>
+        <section class="cta-band on-sea" aria-label="Contact">
+          <h2>TODO a question your reader has, with an accent.</h2>
+          <a class="btn btn--primary btn--lg" href="../../#contact">Start a project</a>
         </section>
       </div>
     </main>

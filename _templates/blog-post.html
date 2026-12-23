@@ -15,7 +15,7 @@
     <meta name="description" content="TODO one-sentence summary that answers the question the post is about." />
     <meta name="author" content="Vince Aaron Genodipa" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#08080a" />
+    <meta name="theme-color" content="#020807" />
     <meta name="color-scheme" content="dark" />
     <link rel="canonical" href="https://edocedoc.github.io/dev-portfolio/blog/TODO-slug/" />
     <meta property="og:type" content="article" />
@@ -29,11 +29,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
+    <link rel="preload" href="../../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../../styles.css" />
-    <script>document.documentElement.classList.add("js");</script>
+    <link rel="stylesheet" href="../../cosmos.css" />
     <script src="../../js/main.js" defer></script>
     <script type="application/ld+json">
       {
@@ -63,37 +61,33 @@
     </script>
   </head>
 
-  <body>
-    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <body class="cosmos">
+    <a class="skip" href="#main">Skip to content</a>
 
     <header class="nav" data-nav>
       <div class="nav__inner container">
-        <a href="../../" class="nav__brand" aria-label="Vince Aaron Genodipa — home">
-          <span class="nav__logo" aria-hidden="true">VG</span>
-          <span class="nav__name">Vince Genodipa</span>
-        </a>
-        <nav class="nav__links" aria-label="Primary" data-nav-links>
-          <a href="../../#solutions">What I solve</a>
+        <a href="../../" class="nav__brand">Vince Genodipa</a>
+        <nav class="nav__links" id="menu" aria-label="Primary" data-nav-links>
+          <a href="../../#solutions">What I fix</a>
           <a href="../../case-studies/">Case studies</a>
           <a href="../../#products">Products</a>
           <a href="../../#experience">Experience</a>
           <a href="../" class="is-active">Blog</a>
           <a href="../../#contact" class="nav__cta-mobile">Start a project</a>
         </nav>
-        <a href="../../#contact" class="btn btn--sm btn--primary nav__cta" data-magnetic>Start a project</a>
-        <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Open menu" data-nav-toggle><span></span><span></span></button>
+        <a href="../../#contact" class="btn btn--sm btn--primary nav__cta">Start a project</a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-nav-toggle><span></span><span></span></button>
       </div>
     </header>
 
-    <main class="page">
+    <main class="page" id="main">
       <div class="container">
         <nav class="crumbs" aria-label="Breadcrumb">
           <a href="../../">Home</a><span class="sep">/</span><a href="../">Blog</a><span class="sep">/</span><span aria-current="page">TODO short title</span>
         </nav>
 
         <header class="page-hero">
-          <p class="eyebrow">TODO topic · TODO topic</p>
-          <h1 class="page-hero__title">TODO post title with an <em>accent phrase.</em></h1>
+          <h1 class="page-hero__title">TODO post title with an accent phrase.</h1>
           <p class="page-hero__lead">TODO the promise of the post in one or two sentences.</p>
           <div class="post-meta">
             <span class="author"><img src="../../assets/profile.webp" alt="" width="28" height="28" />Vince Aaron Genodipa</span>
@@ -122,13 +116,13 @@
         </div>
 
         <nav class="pager" aria-label="More">
-          <a href="../"><small>← All posts</small><b>Blog</b></a>
-          <a class="next" href="../../case-studies/TODO-slug/"><small>Related case study →</small><b>TODO</b></a>
+          <a href="../"><small>All posts</small><b>Blog</b></a>
+          <a class="next" href="../../case-studies/TODO-slug/"><small>Related case study</small><b>TODO</b></a>
         </nav>
 
-        <section class="cta-band" aria-label="Contact">
-          <h2>TODO a call to action with an <em>accent.</em></h2>
-          <a class="btn btn--primary btn--lg" href="../../#contact" data-magnetic>Start a project</a>
+        <section class="cta-band on-sea" aria-label="Contact">
+          <h2>TODO a call to action with an accent.</h2>
+          <a class="btn btn--primary btn--lg" href="../../#contact">Start a project</a>
         </section>
       </div>
     </main>

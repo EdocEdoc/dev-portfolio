@@ -12,12 +12,16 @@ Plain static site with no build step. GitHub Pages deploys it from `main` via
 `.github/workflows/static.yml`.
 
 - `index.html`: all content is in the HTML, so crawlers and AI engines can read it. Includes JSON-LD (Person, ProfilePage, ItemList, FAQPage), Open Graph and Twitter tags.
-- `styles.css`: design tokens live on `:root` (one accent: `--accent`).
-- `js/main.js`: dependency-free. Handles:
-  - the asset preloader
-  - scroll reveals, tilt and magnetic buttons
-  - the interactive case-study demos: SDLC pipeline, chat replay and vector space
-- `js/scene.js`: the hero WebGL "agent swarm" (Three.js `0.160.0`, pinned via import map from jsDelivr). It falls back to a static gradient when WebGL or the CDN is unavailable.
+- `styles.css`: design tokens live on `:root`. See [CUSTOMIZATION.md](CUSTOMIZATION.md).
+- `cosmos.css`: the dark theme for every page, plus the full-motion layout of the home page (`html.fx`).
+- `js/cosmos.js`: the 3D flight behind the home page. Raw WebGL2, no libraries: a ray-traced black hole, about 150,000 particles that change shape (56,000 on small screens), three approval gates, curved product screens and a sunrise, all driven by the scroll position. It steps its resolution down on slow machines.
+- `js/mind.js`: a small neural network (6,484 numbers) that starts from random weights on every visit and learns the portrait on the visitor's device, in a Web Worker. The hero portrait is its live output, not the photo. The training code is written by hand, with no library.
+- `js/ask.js`: the bar at the bottom of the home page. **Ask** searches the page and quotes it word for word; it is a search engine, not a language model, and says so when the page has no answer. **Autopilot** scrolls the page. **Listen** turns the network's activity into sound. Nothing typed leaves the browser.
+- `js/main.js`: dependency-free. Runs the menu and the three demos:
+  - the SDLC pipeline, which stops at each gate until the visitor approves or sends it back
+  - the clinical assistant replay
+  - the semantic search map
+- `assets/fonts/`: self-hosted Archivo and Geist Mono (both SIL Open Font License).
 - `llms.txt`, `robots.txt`, `sitemap.xml`: SEO and generative-engine (GEO) discovery.
 - `404.html`: GitHub Pages not-found page.
 
@@ -41,19 +45,19 @@ To add a case study or post:
 
 Always link folders with a trailing slash (`case-studies/my-project/`). The interactive demos (`data-chat`, `data-sdlc`, `data-vec`) work on any page that loads `js/main.js`.
 
-## Preloader
-
-The preloader waits for real work to finish: web fonts, every `img[data-preload]`, and
-the WebGL scene's first frame (`scene:ready` event). A 9-second safety cap keeps it
-from hanging. Add `data-preload` to any new image that should be ready before reveal.
-
 ## Local preview
 
 ```bash
 npx http-server .   # or: python -m http.server 8000
 ```
 
-Open the printed URL. ES modules don't run from `file://`.
+Open the printed URL.
+
+Use a local server, not a `file://` path: the browser won't let the page read the portrait's pixels from a file.
+
+## Motion
+
+Full motion is on by default. It is off when the visitor's system asks for reduced motion, when WebGL2 is missing, or when they press "Calm mode" in the menu (remembered in `localStorage` under `motion`). The page then becomes a normal, still document with the same content.
 
 ## Editing content
 

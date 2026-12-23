@@ -10,7 +10,7 @@
     />
     <meta name="author" content="Vince Aaron Genodipa" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#08080a" />
+    <meta name="theme-color" content="#020807" />
     <meta name="color-scheme" content="dark" />
     <link rel="canonical" href="https://edocedoc.github.io/dev-portfolio/case-studies/semantic-search/" />
     <meta property="og:type" content="article" />
@@ -22,11 +22,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
+    <link rel="preload" href="../../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../../styles.css" />
-    <script>document.documentElement.classList.add("js");</script>
+    <link rel="stylesheet" href="../../cosmos.css" />
     <script src="../../js/main.js" defer></script>
     <script type="application/ld+json">
       {
@@ -56,37 +54,33 @@
     </script>
   </head>
 
-  <body>
-    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <body class="cosmos">
+    <a class="skip" href="#main">Skip to content</a>
 
     <header class="nav" data-nav>
       <div class="nav__inner container">
-        <a href="../../" class="nav__brand" aria-label="Vince Aaron Genodipa — home">
-          <span class="nav__logo" aria-hidden="true">VG</span>
-          <span class="nav__name">Vince Genodipa</span>
-        </a>
-        <nav class="nav__links" aria-label="Primary" data-nav-links>
-          <a href="../../#solutions">What I solve</a>
+        <a href="../../" class="nav__brand">Vince Genodipa</a>
+        <nav class="nav__links" id="menu" aria-label="Primary" data-nav-links>
+          <a href="../../#solutions">What I fix</a>
           <a href="../" class="is-active">Case studies</a>
           <a href="../../#products">Products</a>
           <a href="../../#experience">Experience</a>
           <a href="../../blog/">Blog</a>
           <a href="../../#contact" class="nav__cta-mobile">Start a project</a>
         </nav>
-        <a href="../../#contact" class="btn btn--sm btn--primary nav__cta" data-magnetic>Start a project</a>
-        <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Open menu" data-nav-toggle><span></span><span></span></button>
+        <a href="../../#contact" class="btn btn--sm btn--primary nav__cta">Start a project</a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-nav-toggle><span></span><span></span></button>
       </div>
     </header>
 
-    <main class="page">
+    <main class="page" id="main">
       <div class="container">
         <nav class="crumbs" aria-label="Breadcrumb">
           <a href="../../">Home</a><span class="sep">/</span><a href="../">Case studies</a><span class="sep">/</span><span aria-current="page">AI Semantic Search</span>
         </nav>
 
         <header class="page-hero">
-          <p class="eyebrow">Case study · Search infrastructure</p>
-          <h1 class="page-hero__title">Search that matches on <em>meaning</em>, not keywords.</h1>
+          <h1 class="page-hero__title">Search that matches on meaning, not keywords.</h1>
           <p class="page-hero__lead">
             Clinicians rarely type the exact title of what they need. I integrated AI semantic search
             across a medical publisher's whole content library, and it became the retrieval layer that
@@ -120,10 +114,10 @@
                   <button type="button" class="qchip" data-q="1">new diabetes drug updates</button>
                   <button type="button" class="qchip" data-q="2">learn renal prescribing</button>
                 </div>
-                <svg class="vecspace__svg" viewBox="0 0 520 340" role="img" aria-label="Embedding space showing a query matched to its nearest documents" data-vec-svg></svg>
-                <div class="vecspace__compare">
+                <svg class="vecspace__svg" viewBox="0 0 520 340" role="img" aria-label="Map of documents grouped by meaning, with the query linked to its three nearest matches" data-vec-svg></svg>
+                <div class="vecspace__compare" aria-live="polite">
                   <div><span class="label">Keyword search</span><b data-vec-kw>0 results</b></div>
-                  <div><span class="label">Semantic search</span><b class="accent" data-vec-sem>3 relevant</b></div>
+                  <div><span class="label">Semantic search</span><ol data-vec-sem><li>Sitagliptin, renal dosing (drug)</li><li>Chronic kidney disease (disease)</li><li>Prescribing in CKD (course)</li></ol></div>
                 </div>
               </div>
             </div>
@@ -165,13 +159,13 @@
         </div>
 
         <nav class="pager" aria-label="More case studies">
-          <a href="../clinical-ai-assistant/"><small>← Previous</small><b>Clinical AI Assistant</b></a>
-          <a class="next" href="../"><small>All case studies →</small><b>Browse the full list</b></a>
+          <a href="../clinical-ai-assistant/"><small>Previous</small><b>Clinical AI Assistant</b></a>
+          <a class="next" href="../"><small>All case studies</small><b>Browse the full list</b></a>
         </nav>
 
-        <section class="cta-band" aria-label="Contact">
-          <h2>Users can't find what's <em>already there?</em></h2>
-          <a class="btn btn--primary btn--lg" href="../../#contact" data-magnetic>Start a project</a>
+        <section class="cta-band on-sea" aria-label="Contact">
+          <h2>Users can't find what's already there?</h2>
+          <a class="btn btn--primary btn--lg" href="../../#contact">Start a project</a>
         </section>
       </div>
     </main>
