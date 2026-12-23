@@ -1,8 +1,9 @@
 # Vince Aaron Genodipa — Portfolio
 
-Personal site for Vince Aaron Genodipa, a software engineer who builds AI systems
-(agent orchestration, semantic search, grounded assistants, governed AI SDLC) and the
-iOS, Android and web products they live in.
+Personal site for Vince Aaron Genodipa, a software engineer who fixes work that is slow,
+manual or unreliable. The page is built to sell that: the visitor picks a problem in the
+hero, flies through a black hole, and lands on the fix, the proof and a message that is
+already started for them.
 
 Live: https://edocedoc.github.io/dev-portfolio/
 
@@ -15,9 +16,8 @@ Plain static site with no build step. GitHub Pages deploys it from `main` via
 - `styles.css`: design tokens live on `:root`. See [CUSTOMIZATION.md](CUSTOMIZATION.md).
 - `cosmos.css`: the dark theme for every page, plus the full-motion layout of the home page (`html.fx`).
 - `js/cosmos.js`: the 3D flight behind the home page. Raw WebGL2, no libraries: a ray-traced black hole, about 150,000 particles that change shape (56,000 on small screens), three approval gates, curved product screens and a sunrise, all driven by the scroll position. It steps its resolution down on slow machines.
-- `js/mind.js`: a small neural network (6,484 numbers) that starts from random weights on every visit and learns the portrait on the visitor's device, in a Web Worker. The hero portrait is its live output, not the photo. The training code is written by hand, with no library.
-- `js/ask.js`: the bar at the bottom of the home page. **Ask** searches the page and quotes it word for word; it is a search engine, not a language model, and says so when the page has no answer. **Autopilot** scrolls the page. **Listen** turns the network's activity into sound. Nothing typed leaves the browser.
-- `js/main.js`: dependency-free. Runs the menu and the three demos:
+- `js/ask.js`: the bar at the bottom of the home page. **Ask** searches the page and quotes it word for word; it is a search engine, not a language model, and says so when the page has no answer. **Autopilot** scrolls the page. **Listen** plays a soft chord that follows the scroll and the pointer. Nothing typed there leaves the browser. The bar also holds a contact button that names the problem in view.
+- `js/main.js`: dependency-free. Carries the chosen problem down to the contact message, and runs the menu and the three demos:
   - the SDLC pipeline, which stops at each gate until the visitor approves or sends it back
   - the clinical assistant replay
   - the semantic search map
@@ -53,7 +53,7 @@ npx http-server .   # or: python -m http.server 8000
 
 Open the printed URL.
 
-Use a local server, not a `file://` path: the browser won't let the page read the portrait's pixels from a file.
+Use a local server, not a `file://` path: the browser won't let the 3D scene load the product screenshots from a file.
 
 ## Motion
 

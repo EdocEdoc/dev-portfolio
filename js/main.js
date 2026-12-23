@@ -37,6 +37,64 @@
     });
   }
 
+  /* ---------- Picked problem: the contact section starts the message ---------- */
+  const brief = $("[data-brief]");
+  if (brief) {
+    const START = {
+      answers: ["Answers nobody can find", "People can't find answers in our content."],
+      manual: ["Work done by hand", "My team does work by hand that a machine should do."],
+      slow: ["A slow app", "Our app is slow and we think it's costing us users."],
+      mobile: ["One product on iOS, Android and the web", "We need one product on iPhone, Android and the web."],
+      website: ["A website that brings no leads", "Our website looks fine but brings in no business."],
+      trust: ["AI code we can't trust", "My team codes with AI and we don't trust what ships."],
+      other: ["A problem to fix", "Here's what I need fixed:"],
+    };
+    const text = $("textarea", brief);
+    const note = $(".brief__note", brief);
+    const copy = $("[data-copy]", brief);
+    let written = ""; // what we put there, so a visitor's own words are never replaced
+    const pick = (key) => {
+      if (!START[key]) return;
+      try { sessionStorage.setItem("problem", key); } catch {}
+      const radio = $(`input[value="${key}"]`, brief);
+      radio.checked = true;
+      if (text.value.trim() && text.value !== written) return;
+      written = `Hi Vince,\n\n${START[key][1]}\n\nWhat we have now: \nWhat "fixed" looks like: \nWhen we need it: \n\n`;
+      text.value = written;
+    };
+    let saved = null;
+    try { saved = sessionStorage.getItem("problem"); } catch {}
+    if (saved) pick(saved);
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-pick]");
+      if (a) pick(a.dataset.pick);
+    });
+    brief.addEventListener("change", (e) => e.target.name === "problem" && pick(e.target.value));
+    brief.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!text.value.trim()) {
+        note.textContent = "Write a line about the problem first.";
+        text.focus();
+        return;
+      }
+      const key = $("input:checked", brief)?.value || "other";
+      location.href = `mailto:vagenodipa@gmail.com?subject=${encodeURIComponent(START[key][0])}&body=${encodeURIComponent(text.value.replace(/\n/g, "\r\n"))}`;
+      note.textContent = "Your email app should open now. If it doesn't, copy the message and send it to vagenodipa@gmail.com.";
+    });
+    if (navigator.clipboard) {
+      copy.hidden = false;
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(text.value);
+          note.textContent = "Copied. Send it to vagenodipa@gmail.com.";
+        } catch {
+          text.select();
+          note.textContent = "Couldn't copy, so the message is selected for you.";
+        }
+      });
+    }
+  }
+
   /* ---------- Nav ---------- */
   const nav = $("[data-nav]");
   const toggle = $("[data-nav-toggle]");
@@ -304,12 +362,6 @@
     inspect(0);
     waitAt(0);
     track.scrollLeft = 0;
-
-    // The hero's button approves gate 1, then shows the run.
-    const heroApprove = $("[data-approve-first]");
-    if (heroApprove) {
-      heroApprove.addEventListener("click", () => setTimeout(() => approve(0), reduceMotion ? 0 : 700));
-    }
   });
 
   /* ------------------------------------------------------------------

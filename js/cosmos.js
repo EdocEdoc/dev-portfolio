@@ -1,7 +1,4 @@
 /* Vince Aaron Genodipa: the flight. Raw WebGL2, no dependencies.
-   The portrait is not a picture: it is the live output of a small neural network that
-   js/mind.js trains in a worker while the page is open. The GPU runs the same network here
-   (see "The mind on the GPU"), so every neuron can be shown and the sky can be dreamed by it.
    One canvas sits behind the page. The scroll position picks a point on a list of
    STOPS (see below) and everything (particles, black hole, gates, screens, sunrise)
    is interpolated from it. Runs only when <html> has the class "fx", which the inline
@@ -30,7 +27,7 @@
   const small = Math.min(innerWidth, innerHeight) < 620;
   const SIDE = small ? 236 : 390; // particles = SIDE * SIDE
   const N = SIDE * SIDE;
-  const FILL = 380 / SIDE; // fewer particles are drawn larger, so faces and letters stay solid
+  const FILL = 380 / SIDE; // fewer particles are drawn larger, so letters stay solid
 
   /* ================================================================ Shaders */
   const NOISE = `
@@ -45,16 +42,8 @@
 
   /* Sky, black hole (light really is bent, step by step) and the sunrise */
   const BG = `${HEAD}in vec2 vUv;out vec4 o;
-    uniform float uT,uAsp,uBH,uDist,uInc,uRoll,uHz,uStars,uYaw;uniform vec2 uOff;uniform int uSteps;uniform sampler2D uDream;uniform float uDr;
+    uniform float uT,uAsp,uBH,uDist,uInc,uRoll,uHz,uStars,uYaw;uniform vec2 uOff;uniform int uSteps;
     ${NOISE}
-    // What the network's last layer makes of coordinates it was never taught
-    vec3 dream(vec2 uv){
-      vec3 v=texture(uDream,uv).xyz*2.-1.;
-      float f=v.x*3.2+v.y*1.4,w=fwidth(f)*1.2+.012,l=smoothstep(w,0.,abs(fract(f)-.5)*1.-.0);
-      float m=smoothstep(.05,.95,v.y*.5+.5),g=smoothstep(.25,.95,v.z*.5+.5);
-      vec3 c=mix(vec3(.004,.03,.03),vec3(.02,.24,.22),m*m)+vec3(1.,.56,.05)*pow(g,3.)*.5+vec3(.9,.25,.08)*pow(1.-m,5.)*.22;
-      return c*(.55+.45*v.x)+l*mix(vec3(.12,.55,.5),vec3(1.,.72,.2),g)*.24;
-    }
     vec3 sky(vec3 d){
       float c=cos(uYaw),s=sin(uYaw);d.xz=mat2(c,-s,s,c)*d.xz;
       vec3 col=vec3(0);
@@ -66,8 +55,7 @@
           col+=b*mix(vec3(.55,.95,.9),vec3(1.,.8,.5),step(.982,h));}
       }
       float n=fbm(d*2.4+3.),m=fbm(d*4.7+n*2.);
-      col+=vec3(.012,.085,.078)*pow(n,2.)*3.*smoothstep(.2,.8,m)+vec3(.12,.06,.005)*smoothstep(.55,.9,m)*n;
-      if(uDr>.005)col=col*(1.-uDr*.6)+dream(vec2(atan(d.x,-d.z)*.42,d.y*.72)+.5)*uDr;
+      col+=vec3(.012,.085,.078)*pow(n,2.)*3.4*smoothstep(.2,.8,m)+vec3(.13,.065,.006)*smoothstep(.5,.9,m)*n;
       return col*uStars;
     }
     void main(){
@@ -118,7 +106,7 @@
 
   /* Particles: every shape is one layer of a texture array; the GPU morphs between two */
   const PT_V = `${HEAD}uniform highp sampler2DArray uPos;uniform mediump sampler2DArray uCol;
-    uniform mat4 uVP,uM;uniform int uA,uB,uSide;uniform float uMix,uT,uPx,uTravel,uTurb,uShock,uShockA,uAsp;uniform vec2 uMouse,uShockO;uniform float uMouseF,uSolid,uHurt;uniform sampler2D uFace;
+    uniform mat4 uVP,uM;uniform int uA,uB,uSide;uniform float uMix,uT,uPx,uTravel,uTurb,uShock,uShockA,uAsp;uniform vec2 uMouse,uShockO;uniform float uMouseF,uSolid;
     out vec4 vC;
     ${NOISE}
     vec3 shape(vec4 d,int l,float r){
@@ -131,26 +119,12 @@
       else if(l==8){float a=uT*(1.1-p.y*.5),c=cos(a),s=sin(a);p.xz=mat2(c,-s,s,c)*p.xz;}
       return p;
     }
-    // Where this particle sits in the picture is packed into its colour bytes
-    vec4 see(ivec2 t){vec4 k=texelFetch(uCol,ivec3(t,0),0)*255.;return textureLod(uFace,vec2(k.x*256.+k.y,k.z*256.+k.w)/65535.,0.);}
-    vec4 paint(ivec2 t,int l,vec4 f){
-      if(l!=0)return texelFetch(uCol,ivec3(t,l),0);
-      float L=dot(f.rgb,vec3(.3,.59,.11)),e=smoothstep(.15,.5,f.a)*smoothstep(.95,.6,f.a);
-      vec3 q=mix(f.rgb,f.rgb*f.rgb*1.2,.5);return vec4(mix(q,vec3(dot(q,vec3(.3,.59,.11))),.14)*vec3(.97,.99,.96)+vec3(.016,.026,.028)*f.a+vec3(.2,.7,.62)*e*.28,smoothstep(.12,.6,f.a)*.97);
-    }
     void main(){
       ivec2 t=ivec2(gl_VertexID%uSide,gl_VertexID/uSide);float r=h11(float(gl_VertexID)+.5),r2=h11(float(gl_VertexID)*1.7+3.);
       vec4 a=texelFetch(uPos,ivec3(t,uA),0),b=texelFetch(uPos,ivec3(t,uB),0);
       // which ring a point of the armillary belongs to is stored in its order, not at random
       float ra=uA==3?fract(float(gl_VertexID)/3.)+.01:r,rb=uB==3?fract(float(gl_VertexID)/3.)+.01:r;
       float m=smoothstep(r*.5,r*.5+.5,uMix);
-      vec4 F=vec4(0);
-      if(uA==0||uB==0){
-        F=see(t);float lift=.25+F.a*.75;
-        vec3 j=vec3(noise(vec3(a.xy*5.,uT*3.)),noise(vec3(a.yx*5.,uT*3.+9.)),noise(vec3(a.xy*9.,uT*4.+4.)))-.5;
-        if(uA==0){a.z*=lift;a.xyz+=j*uHurt*vec3(.5,.25,1.6);}
-        if(uB==0){b.z*=lift;b.xyz+=j*uHurt*vec3(.5,.25,1.6);}
-      }
       vec3 p=mix(shape(a,uA,ra),shape(b,uB,rb),m);float w=mix(a.w,b.w,m),k=sin(m*3.14159);
       vec3 q=p*1.1+uT*.12;
       vec3 cu=vec3(noise(q+11.),noise(q+37.),noise(q+71.))-.5;
@@ -164,7 +138,7 @@
       n+=normalize(e+1e-4)/vec2(uAsp,1.)*g*(.08+.2*r);
       v.xy=n*v.w;gl_Position=v;
       gl_PointSize=clamp(w*uPx/v.w*(1.+g*1.5+f*.6),1.,uPx*.05);
-      vec4 C=mix(paint(t,uA,F),paint(t,uB,F),m);C.rgb+=vec3(1.,.3,.05)*uHurt*.3*F.a*step(.75,r2);
+      vec4 C=mix(texelFetch(uCol,ivec3(t,uA),0),texelFetch(uCol,ivec3(t,uB),0),m);
       float near=smoothstep(.4,1.6,v.w);
       vC=vec4(C.rgb*(1.+k*.9+g*2.+f*.5),C.a*near);
       if(w<=0.)gl_Position=vec4(2,2,2,1);
@@ -213,7 +187,7 @@
       ivec2 c=k==0?ivec2(0):k==1||k==3?ivec2(1,0):k==2||k==5?ivec2(0,1):ivec2(1);vUv=vec2(g+c)/vec2(W,14.);
       vec2 p=(vUv-.5)*vec2(3.2,2.);float z=-uCurve*p.x*p.x;z+=uBend*sin((vUv.y)*3.14159)*.9;p.x+=uBend*(vUv.y-.5)*.5;
       gl_Position=uVP*(uM*vec4(p,z,1.));}`;
-  const SC_F = `${HEAD}in vec2 vUv;out vec4 o;uniform sampler2D uTex,uDream;uniform float uAl,uShift,uT,uOn;uniform vec2 uMouse;
+  const SC_F = `${HEAD}in vec2 vUv;out vec4 o;uniform sampler2D uTex;uniform float uAl,uShift,uT,uOn;uniform vec2 uMouse;${NOISE}
     void main(){
       vec2 u=vec2(vUv.x,1.-vUv.y),d=abs(vUv-.5)*vec2(3.2,2.);vec2 q=d-vec2(1.6,1.)+.07;float s=length(max(q,0.))+min(max(q.x,q.y),0.)-.07,w=fwidth(s);
       float a=smoothstep(w,-w,s);
@@ -221,53 +195,11 @@
       c*=mix(.34,.94,uOn);
       float sheen=exp(-pow((vUv.x*.8+vUv.y*.5-.65-uMouse.x*.45)*3.6,2.));c+=vec3(1.,.93,.8)*sheen*.10;
       c+=vec3(1.,.72,.2)*exp(-abs(s+.012)*110.)*(.35+.65*uOn);
-      float n=texture(uDream,vUv*.6+.2).x,k=uOn*1.5-.1-n*.9,edge=smoothstep(.12,0.,abs(k-.1));
+      float n=fbm(vec3(vUv*vec2(5.,3.2),3.)),k=uOn*1.5-.1-n*.9,edge=smoothstep(.12,0.,abs(k-.1));
       float seen=mix(.34,1.,smoothstep(.0,.2,k));
       c=c*seen+vec3(1.,.66,.15)*edge*.9*step(uOn,.98);
       o=vec4(c*a*uAl,a*uAl);
     }`;
-
-  /* The mind on the GPU. Each pass computes one layer: every tile of the target holds four
-     neurons, drawn as a picture of how strongly they fire at each point. */
-  const NET = `${HEAD}out vec4 o;uniform sampler2D uPrev;uniform mat4 uW[12];uniform vec4 uB,uWave[8];uniform int uMode,uN,uIdx;uniform ivec2 uTile,uOrg;uniform vec4 uAt;uniform float uDrift,uT;
-    vec4 act(int g,ivec2 p){return texelFetch(uPrev,p+ivec2(g%4,g/4)*uTile,0)*2.-1.;}
-    void main(){
-      ivec2 p=ivec2(gl_FragCoord.xy)-uOrg;vec4 z=uB;
-      if(uMode==0){
-        vec2 q=((vec2(p)+.5)/vec2(uTile)*2.-1.)*vec2(1.,-1.);float c=cos(uAt.w),s=sin(uAt.w);q=uAt.xy+mat2(c,-s,s,c)*q*uAt.z;
-        for(int g=0;g<4;g++){vec4 A=uWave[g*2],B=uWave[g*2+1];vec4 h=3.14159265*(vec4(A.x,A.z,B.x,B.z)*q.x+vec4(A.y,A.w,B.y,B.w)*q.y);z+=uW[g]*sin(h)+uW[g+4]*cos(h);}
-      } else if(uMode<3){for(int g=0;g<12;g++)z+=uW[g]*act(g,p);}
-      if(uMode==2){o=1./(1.+exp(-z));return;}
-      if(uMode==3){vec4 v=vec4(0);for(int g=0;g<12;g++){vec4 a=act(g,p);float k=float(g);v+=vec4(dot(a,cos(vec4(1,2,3,4)*(k+1.))),dot(a,sin(vec4(2,5,1,3)*(k+2.))),dot(a,cos(vec4(4,1,6,2)*(k+3.))),0.);}o=vec4(sin(v.xyz*.42)*.5+.5,1.);return;}
-      o=sin(z+uDrift*sin(uT*vec4(.7,.9,1.1,.8)+vec4(uIdx*4)+vec4(0,1.7,3.1,4.9)))*.5+.5;
-    }`;
-
-  /* Where neuron n of layer l hangs: a halo behind the head, or a wall to fly through */
-  const WHERE = `uniform float uFly,uFz,uT,uEdge;uniform vec3 uC;
-    vec4 where(int l,int n){
-      float L=float(l),N=float(n),sp=(mod(L,2.)<.5?1.:-1.);
-      float a=N/48.*6.28318+L*.07+uT*.035*sp;float r=(1.47+L*.36)*uC.z,s=(.082+L*.02)*uC.z;
-      vec4 halo=vec4(vec3(uC.xy,0.)+vec3(cos(a)*r,sin(a)*r,-.7-L*.35+sin(a*3.+uT*.6)*.08),s);
-      bool in2=n<16;float k=in2?N/16.:(N-16.)/32.;float b=k*6.28318+L*.5+uT*.06*sp;float R=in2?1.75:3.15;
-      vec4 wall=vec4(cos(b)*R*1.25,sin(b)*R,-7.-(2.-L)*11.+uFz+sin(b*2.+uT)*.25,in2?.3:.27);
-      return mix(halo,wall,smoothstep(0.,1.,clamp(uFly*1.5-fract(N*.618)*.5,0.,1.)));
-    }`;
-  const NR_V = `${HEAD}uniform mat4 uVP;out vec2 vUv;flat out ivec2 vI;out float vA;${WHERE}
-    void main(){vI=ivec2(gl_InstanceID/48,gl_InstanceID%48);vec4 w=where(vI.x,vI.y);vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1);vUv=q;
-      vec3 p=w.xyz+vec3((q-.5)*2.*w.w*vec2(.92,1.),0.);gl_Position=uVP*vec4(p,1.);vA=smoothstep(.5,2.2,gl_Position.w)*smoothstep(42.,20.,gl_Position.w)*mix(smoothstep(uEdge-.12,uEdge+.3,gl_Position.x/gl_Position.w),1.,uFly);}`;
-  const NR_F = `${HEAD}in vec2 vUv;flat in ivec2 vI;in float vA;out vec4 o;uniform sampler2D uL0,uL1,uL2;uniform float uAl;
-    void main(){
-      int g=vI.y/4;vec2 u=(vec2(g%4,g/4)+clamp(vUv,.01,.99))/vec2(4.,3.);vec4 t=vI.x==0?texture(uL0,u):vI.x==1?texture(uL1,u):texture(uL2,u);
-      float v=clamp((t[vI.y%4]*2.-1.)*1.3,-1.,1.);vec3 c=v>0.?mix(vec3(.02,.05,.045),vec3(1.,.69,.12),v*v)*(.4+v*.55):mix(vec3(.02,.05,.045),vec3(.12,.66,.6),v*v)*(.4-v*.5);
-      vec2 d=abs(vUv-.5)*2.;float e=max(d.x,d.y),f=smoothstep(1.,.97,e);c+=vec3(1.,.8,.4)*smoothstep(.93,.97,e)*.5;
-      o=vec4(c,.96)*f*vA*uAl;
-    }`;
-  const LK_V = `${HEAD}uniform mat4 uVP;uniform highp sampler2D uLinks;out float vS,vR,vW,vA;${WHERE}
-    void main(){int k=gl_VertexID/24,j=gl_VertexID%24;float s=float((j+1)/2)/12.;vec4 d=texelFetch(uLinks,ivec2(k,0),0);
-      int a=int(d.x),b=int(d.y);vec3 A=where(a/48,a%48).xyz,B=b<0?mix(vec3(uC.xy,0.)+vec3(sin(d.w*40.)*.5,cos(d.w*70.)*.6,0.),vec3(0.,0.,4.+uFz),uFly):where(b/48,b%48).xyz;
-      vec3 p=mix(A,B,s);p.xy+=normalize(vec2(-(B-A).y,(B-A).x)+1e-4)*sin(s*3.14159)*(d.w-.5)*.9;gl_Position=uVP*vec4(p,1.);
-      vS=s;vR=d.w;vW=d.z;vA=smoothstep(.8,3.,gl_Position.w)*smoothstep(40.,14.,gl_Position.w)*mix(smoothstep(uEdge-.12,uEdge+.3,gl_Position.x/gl_Position.w),1.,uFly);}`;
-  const LK_F = `${HEAD}in float vS,vR,vW,vA;out vec4 o;uniform float uTime,uAl;void main(){float p=fract(vS-uTime*(.25+vR*.35)+vR*7.);float k=.10+1.6*pow(p,14.);vec3 c=vW>0.?vec3(1.,.66,.14):vec3(.2,.85,.76);o=vec4(c*k*uAl*vA*min(abs(vW)*1.4,1.),0.);}`;
 
   const DOWN = `${HEAD}in vec2 vUv;out vec4 o;uniform sampler2D uTex;uniform vec2 uPxl;uniform float uFirst;
     void main(){vec3 c=texture(uTex,vUv).rgb*4.;c+=texture(uTex,vUv+uPxl*vec2(1,1)).rgb+texture(uTex,vUv+uPxl*vec2(-1,1)).rgb+texture(uTex,vUv+uPxl*vec2(1,-1)).rgb+texture(uTex,vUv-uPxl).rgb;c/=8.;
@@ -315,7 +247,7 @@
     }
     return { p, u };
   };
-  let bg, pt, streak, gate, screen, down, up, post, brain, neurons, links;
+  let bg, pt, streak, gate, screen, down, up, post;
   try {
     bg = program(QUAD, BG);
     pt = program(PT_V, PT_F);
@@ -325,17 +257,14 @@
     down = program(QUAD, DOWN);
     up = program(QUAD, UP);
     post = program(QUAD, POST);
-    brain = program(QUAD, NET);
-    neurons = program(NR_V, NR_F);
-    links = program(LK_V, LK_F);
   } catch (e) {
     return bail(e.message);
   }
   gl.bindVertexArray(gl.createVertexArray());
 
   /* ================================================================ Shapes */
-  const L = { portrait: 0, disk: 1, tunnel: 2, gates: 3, lattice: 4, swarm: 5, devices: 6, comet: 7, funnel: 8, galaxy: 9, dust: 10, name: 11 };
-  const LAYERS = 12;
+  const L = { dust: 0, disk: 1, tunnel: 2, gates: 3, lattice: 4, swarm: 5, devices: 6, comet: 7, funnel: 8, galaxy: 9, name: 10 };
+  const LAYERS = 11;
   const MANGO = [255, 182, 26];
   const HOT = [255, 236, 196];
   const TEAL = [70, 205, 186];
@@ -506,33 +435,6 @@
       im.src = src;
     });
 
-  // The portrait: an even grid of particles over the whole frame. It holds no colours and no
-  // silhouette, only where each particle sits. The network fills in the rest.
-  const makePortrait = (w, h) => {
-    const cols = Math.ceil(Math.sqrt((N * w) / h));
-    const rows = Math.floor(N / cols);
-    const order = Uint32Array.from({ length: N }, (_, i) => i);
-    for (let i = N - 1; i > 0; i--) {
-      const j = Math.floor(R() * (i + 1));
-      const t = order[i];
-      order[i] = order[j];
-      order[j] = t;
-    }
-    writeLayer(L.portrait, (n) => {
-      const k = order[n] % (cols * rows);
-      const u = ((k % cols) + 0.5 + (R() - 0.5) * 0.5) / cols;
-      const v = (Math.floor(k / cols) + 0.5 + (R() - 0.5) * 0.5) / rows;
-      const ex = (u - 0.52) / 0.33;
-      const ey = (v - 0.36) / 0.4;
-      const bulge = Math.sqrt(Math.max(0, 1 - ex * ex - ey * ey));
-      // The photo's cropped edges crumble into loose dust
-      const c = Math.max(clamp((v - 0.8) / 0.2), clamp((Math.abs(u - 0.5) - 0.36) / 0.14)) ** 1.6;
-      const s = c * 0.32;
-      const [U, V] = [Math.round(u * 65535), Math.round((1 - v) * 65535)];
-      return [(u - 0.52) * 1.84 + gauss() * s, (0.5 - v) * 2 + gauss() * s * 0.7, bulge * 0.36 + 0.02 + gauss() * s, 0.0125 * FILL * (1 - c * 0.45), [U >> 8, U & 255, V >> 8], (V & 255) / 255];
-    });
-  };
-
   const makeName = () => {
     const wide = innerWidth > innerHeight;
     const lines = wide ? ["VINCE AARON", "GENODIPA"] : ["VINCE", "AARON", "GENODIPA"];
@@ -570,34 +472,35 @@
      sw    how far it sways        dim     particle brightness     solid  1 = covers what is behind
      bh    black hole opacity      bd bi br distance, tilt, roll   bx by  its place on screen
      hz    sunrise, 0 to 1         wh      white-out, 0 to 1       st     star brightness
-     sc    product screens         gt      approval gates          wp     star streaks
-     dr    how much of the sky is dreamed by the network
-     nr    neurons on show         fl      0 = halo, 1 = walls    fz     how deep into the layers */
-  const REST = { k: L.dust, x: 0, y: 0, s: 1, rx: 0, ry: 0, sw: 0.15, dim: 0.6, solid: 0, bh: 0, bd: 9, bi: 0.12, br: 0, bx: 0, by: 0, hz: 0, wh: 0, st: 1, sc: 0, gt: 0, wp: 0, dr: 0.34, nr: 0, fl: 0, fz: 0 };
+     sc    product screens         gt      approval gates          wp     star streaks */
+  const REST = { k: L.dust, x: 0, y: 0, s: 1, rx: 0, ry: 0, sw: 0.15, dim: 0.6, solid: 0, bh: 0, bd: 9, bi: 0.12, br: 0, bx: 0, by: 0, hz: 0, wh: 0, st: 1, sc: 0, gt: 0, wp: 0 };
   const probs = $$(".problem");
-  const FACE = { x: 1.98, y: -0.42, s: 1.9, sw: 0.2, dim: 1, solid: 1, st: 0.7, dr: 0.46, nr: 1 };
+  // The first screen: the black hole hangs beside the headline
+  const HERO = { k: L.disk, x: 2.2, y: 0.12, s: 1.5, rx: 0.3, ry: 0.4, sw: 0, dim: 0.4, bh: 1, bd: 10.5, bi: 0.21, br: -0.3, bx: 0.88, by: 0.05 };
   const PLAN = [
-    [".hero", 0, 0, 0, { k: L.portrait, ...FACE }],
-    [".hero", 0.03, 0, 0, { k: L.portrait, ...FACE }],
-    // Into the left eye
-    [".hero", 0.135, 0, 0, { k: L.portrait, x: -1.35, y: -2.35, s: 7.2, sw: 0.02, dim: 1, solid: 1, dr: 0.7, nr: 1, fl: 0.75, wp: 0.12 }],
-    [".hero", 0.18, 0, 0, { k: L.dust, s: 1, dim: 0.7, dr: 0.5, nr: 1, fl: 1, fz: 0, wp: 0.12 }],
-    // Through the three layers
-    [".hero", 0.47, 0, 0, { k: L.dust, s: 1, dim: 0.7, dr: 0.55, nr: 1, fl: 1, fz: 37, wp: 0.3, ry: 1 }],
-    [".hero", 0.53, 0, 0, { k: L.disk, s: 1.7, rx: 0.42, ry: 1.4, sw: 0, dim: 0.5, bh: 1, bd: 11, bi: 0.34, br: -0.32, dr: 0.8, fl: 1, fz: 44 }],
-    [".hero", 0.64, 0, 0, { k: L.disk, s: 2.3, rx: 0.2, ry: 3, sw: 0, dim: 0.35, bh: 1, bd: 6.4, bi: 0.16, br: 0.12, wp: 0.3, dr: 0.8 }],
-    [".hero", 0.755, 0, 0, { k: L.tunnel, sw: 0, dim: 0.9, bh: 1, bd: 3.4, bi: 0.06, br: 0.5, wp: 1, wh: 0.12 }],
-    [".hero", 0.82, 0, 0, { k: L.tunnel, sw: 0, dim: 1, bh: 0.6, bd: 2.6, bi: 0.03, br: 0.8, wp: 1, wh: 1 }],
-    [".logos", 1, 0.44, 0, { k: L.tunnel, sw: 0, dim: 1, wh: 1, x: 1.9, gt: 1 }],
-    ["#ai-sdlc", 0, 0.12, 0, { k: L.tunnel, sw: 0, dim: 0.8, x: 1.9, gt: 1, wh: 0 }],
+    [".hero", 0, 0, 0, HERO],
+    [".hero", 0.03, 0, 0, HERO],
+    // It swings to the middle and starts to pull
+    [".hero", 0.16, 0, 0, { k: L.disk, s: 1.25, rx: 0.36, ry: 0.9, sw: 0, dim: 0.4, bh: 1, bd: 14, bi: 0.24, br: -0.4, wp: 0.25 }],
+    // The black hole, closer with every problem it swallows
+    [".hero", 0.301, 0, 0, { k: L.disk, s: 1.6, rx: 0.42, ry: 1.4, sw: 0, dim: 0.4, bh: 1, bd: 10.5, bi: 0.3, br: -0.32 }],
+    [".hero", 0.466, 0, 0, { k: L.disk, s: 1.9, rx: 0.3, ry: 3, sw: 0, dim: 0.32, bh: 1, bd: 8, bi: 0.22, br: -0.12 }],
+    [".hero", 0.636, 0, 0, { k: L.disk, s: 2.3, rx: 0.2, ry: 4.6, sw: 0, dim: 0.3, bh: 1, bd: 5.6, bi: 0.15, br: 0.12, wp: 0.2 }],
+    [".hero", 0.8125, 0, 0, { k: L.tunnel, sw: 0, dim: 0.9, bh: 1, bd: 3.4, bi: 0.06, br: 0.5, wp: 1, wh: 0.1 }],
+    [".hero", 0.886, 0, 0, { k: L.tunnel, sw: 0, dim: 1, bh: 0.6, bd: 2.6, bi: 0.03, br: 0.8, wp: 1, wh: 1 }],
+    [".logos", 1, 0.5, 0, { k: L.tunnel, sw: 0, dim: 1, wh: 1 }],
+    ["#solutions", 0, 0.12, 0, { k: L.dust, dim: 0.7, wp: 0.2 }],
+    ...[L.lattice, L.swarm, L.comet, L.devices, L.funnel, L.gates].map((k, i) => [
+      probs[i], 0.5, 0.5, 0.17,
+      { k, x: 1.95, y: 0, s: [1.02, 1.2, 1.2, 1.12, 1.15, 1.25][i], rx: [0.35, 0.4, 0, 0.12, 0.3, 0.35][i], ry: [0.7, 0, -0.2, -0.45, 0, 0.5][i], sw: 0.35, dim: 0.85 },
+    ]),
+    // Out of the last sculpture and into the approval gates it stands for
+    [probs[5], 1, 0.55, 0, { k: L.dust, dim: 0.6 }],
+    ["#ai-sdlc", 0, 0.12, 0, { k: L.tunnel, sw: 0, dim: 0.8, x: 1.9, gt: 1 }],
     [".sdlc", 0, 0.86, 0, { k: L.tunnel, sw: 0, dim: 0.8, x: 1.9, gt: 1 }],
     [".sdlc", 0, 0.6, 0, { k: L.tunnel, sw: 0, dim: 0.8, x: 1.9, gt: 1 }],
     ["#ai-sdlc", 1, 0.85, 0, { k: L.tunnel, sw: 0, dim: 0.8, x: 1.9, gt: 1 }],
-    ["#solutions", 0, 0.35, 0, { k: L.dust, dim: 0.55 }],
-    ...[L.gates, L.lattice, L.swarm, L.devices, L.comet, L.funnel].map((k, i) => [
-      probs[i], 0.5, 0.5, 0.17,
-      { k, x: 1.95, y: 0, s: [1.25, 1.02, 1.2, 1.12, 1.2, 1.15][i], rx: [0.35, 0.35, 0.4, 0.12, 0, 0.3][i], ry: [0.5, 0.7, 0, -0.45, -0.2, 0][i], sw: 0.35, dim: 0.85 },
-    ]),
+    ["#case-studies", 0, 0.75, 0, { k: L.dust, dim: 0.6 }],
     ["#case-studies", 0, 0.3, 0, { k: L.galaxy, s: 1.35, dim: 0.85, sw: 0.3, ry: 0.4 }],
     [".cases", 0, 0.7, 0, { k: L.galaxy, s: 1.7, dim: 0.2, sw: 0.3, ry: 0 }],
     ["#case-studies", 1, 0.7, 0, { k: L.galaxy, s: 2.1, dim: 0.2, sw: 0.3, ry: -0.8 }],
@@ -605,6 +508,10 @@
     ["#products", 0, 0.1, 0, { k: L.dust, dim: 0.7, sc: 1 }],
     ["#products", 1, 0.95, 0, { k: L.dust, dim: 0.7, sc: 1, ry: 1.2 }],
     ["#products", 1, 0.55, 0, { k: L.dust, dim: 0.5, ry: 1.3, hz: 0.05 }],
+    // Below the heading, a fix builds itself: scattered notes, a structure, a product, launch
+    ...[[0.2, L.galaxy, 0.42], [0.42, L.lattice, 0.62], [0.64, L.devices, 0.78], [0.86, L.comet, 0.75]].map(([at, k, s], i) => [
+      "#process", at, 0.5, 0.03, { k, x: -1.75, y: -1.18, s, rx: 0.25, ry: [0, 0.6, -0.35, -0.2][i], sw: 0.35, dim: 0.8, hz: 0.06 + i * 0.05 },
+    ]),
     ["#experience", 0.4, 0.5, 0, { k: L.dust, dim: 0.4, hz: 0.32, ry: 1.7 }],
     ["#client-work", 0, 0.5, 0, { k: L.dust, dim: 0.4, hz: 0.46, st: 0.8, ry: 2 }],
     ["#client-work", 0.6, 0.5, 0, { k: L.dust, dim: 0.3, hz: 0.6, st: 0.6, ry: 2.2 }],
@@ -634,12 +541,13 @@
       if (!el) return;
       const v = { ...REST, ...p };
       if (tall) {
-        if (v.k === L.portrait && v.s < 5) Object.assign(v, { x: 0, y: -0.74, s: 1.12 });
+        if (p === HERO) Object.assign(v, { x: 0, y: -0.7, s: 0.85, by: -0.28, bd: 16 });
         else if (v.k === L.name) Object.assign(v, { s: Math.min(3.3, asp * 2.28), y: 0.75 });
         else if (v.gt) Object.assign(v, { x: 0, y: 1.05, s: 0.56, gt: anchor === 0.6 || sel === "#ai-sdlc" && frac === 1 ? 1 : 0.12 });
-        else if (v.x && v.s < 5) Object.assign(v, { x: 0, y: 1.02, s: v.s * 0.72 });
+        else if (v.x && v.s < 5) Object.assign(v, probs.includes(sel) ? { x: 0, y: 1.3, s: v.s * 0.62 } : { x: 0, y: 1.02, s: v.s * 0.72 });
         if (v.k === L.disk && v.bh) v.bx = 0;
         if (sel === "#contact") v.bh = 0.4;
+        if (sel === "#process") v.dim = 0.3;
       } else if (v.x && v.s < 5) {
         const k = clamp(asp / 1.6, 0.7, 1.12);
         v.x *= k;
@@ -652,7 +560,8 @@
       else stops.push({ y, v });
     });
     for (let i = 1; i < stops.length; i++) stops[i].y = Math.max(stops[i].y, stops[i - 1].y + 1);
-    screenY = screenEls.map((el) => pageTop(el) + el.offsetHeight / 2);
+    // On a phone the screen keeps its distance from the title, however long the text is
+    screenY = screenEls.map((el) => pageTop(el) + (tall ? vh * 0.58 : el.offsetHeight / 2));
     dom.measure();
   }
 
@@ -738,6 +647,7 @@
   const mouse = { x: 0, y: 0, tx: 0, ty: 0, f: 0, sx: 9, sy: 9 };
   const shock = { t: 9, x: 0, y: 0, a: 0 };
   let flash = 0;
+  let veil = 0; // extra white while the visitor's own dive changes place
   const boom = (x, y, a = 1) => Object.assign(shock, { t: 0, x, y, a });
   addEventListener("pointermove", (e) => {
     mouse.tx = (e.clientX / vw) * 2 - 1;
@@ -747,211 +657,8 @@
   document.addEventListener("pointerleave", () => (mouse.f = 0));
   addEventListener("pointerdown", (e) => {
     if (e.target.closest("a, button, summary, input, iframe, .sites, dialog")) return;
-    if (onFace(e)) return mind.hold(true);
     boom((e.clientX / vw) * 2 - 1, 1 - (e.clientY / vh) * 2);
   }, { passive: true });
-
-  ["pointerup", "pointercancel", "blur"].forEach((t) => addEventListener(t, () => mind.hold(false)));
-  const onFace = (e) => {
-    if (sy > vh * 0.2 || !mind.alive) return false;
-    const k = (vh / 2) * (FOV / CAM);
-    const s = sample(sy);
-    const dx = (e.clientX - vw / 2) / k - s.x;
-    const dy = -(e.clientY - vh / 2) / k - (s.y + 0.22 * s.s);
-    return (dx / (0.75 * s.s)) ** 2 + (dy / (0.85 * s.s)) ** 2 < 1;
-  };
-
-  /* ================================================================ The mind
-     js/mind.js trains the network in a worker and posts its weights here. They are packed
-     into 4 by 4 blocks so the GPU can run all 48 neurons of a layer as 12 small pictures. */
-  const HID = 48;
-  const mind = (() => {
-    const M = { alive: false, params: 0, step: 0, loss: 1, resting: false, hurt: 0, cut: 0, fresh: false, seed: (Math.random() * 0xffffff) >>> 0, listeners: [], held: false };
-    let worker = null;
-    let waves = null;
-    const blocks = [[8, 12], [12, 12], [12, 12], [12, 1]].map(([i, o]) => ({ i, o, w: Array.from({ length: o }, () => new Float32Array(192)), b: new Float32Array(o * 4) }));
-    const pack = (msg) => blocks.forEach((B, l) => {
-      const O = B.o * 4;
-      const w = msg.w[l];
-      B.b.set(msg.b[l]);
-      for (let og = 0; og < B.o; og++) for (let ig = 0; ig < B.i; ig++) for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) B.w[og][ig * 16 + c * 4 + r] = w[(ig * 4 + c) * O + og * 4 + r];
-    });
-
-    // The strongest real connections, drawn as threads of light
-    const PER = small ? 90 : 220;
-    const linkTex = target(gl.NEAREST);
-    const linkData = new Float32Array(PER * 3 * 4);
-    let drawn = 0;
-    const pickLinks = (msg) => {
-      if (drawn++ % 25) return;
-      [1, 2].forEach((l, row) => {
-        const w = msg.w[l];
-        const top = [...w.keys()].sort((a, b) => Math.abs(w[b]) - Math.abs(w[a]));
-        for (let k = 0; k < PER; k++) {
-          const n = top[k];
-          linkData.set([(l - 1) * HID + Math.floor(n / HID), l * HID + (n % HID), w[n], ((n * 0.6180339) % 1)], (row * PER + k) * 4);
-        }
-      });
-      for (let k = 0; k < PER; k++) {
-        const n = (k * 7) % HID;
-        linkData.set([2 * HID + n, -1, msg.w[3][n * 4 + (k % 3)] || 0.3, (k * 0.6180339) % 1], (2 * PER + k) * 4);
-      }
-      gl.bindTexture(gl.TEXTURE_2D, linkTex.t);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, PER * 3, 1, 0, gl.RGBA, gl.FLOAT, linkData);
-    };
-
-    const bank = (w, h) => {
-      const b = { w, h, layers: [target(), target(), target()], out: target() };
-      b.layers.forEach((r) => sizeTarget(r, w * 4, h * 3));
-      sizeTarget(b.out, w, h);
-      return b;
-    };
-    const face = bank(small ? 144 : 240, small ? 156 : 261);
-    face.layers.forEach((r) => {
-      gl.bindTexture(gl.TEXTURE_2D, r.t);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-      gl.generateMipmap(gl.TEXTURE_2D);
-    });
-    const sky = bank(small ? 120 : 256, small ? 120 : 176);
-    gl.bindTexture(gl.TEXTURE_2D, sky.out.t);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT);
-
-    function run(b, at, drift, dream) {
-      const u = brain.u;
-      gl.useProgram(brain.p);
-      gl.activeTexture(gl.TEXTURE0);
-      gl.uniform1i(u.uPrev, 0);
-      gl.uniform2i(u.uTile, b.w, b.h);
-      gl.uniform4fv(u.uAt, at);
-      gl.uniform1f(u.uDrift, drift);
-      gl.uniform1f(u.uT, time);
-      gl.uniform4fv(u["uWave[0]"], waves);
-      for (let l = 0; l < 4; l++) {
-        const r = l < 3 ? b.layers[l] : b.out;
-        gl.bindFramebuffer(gl.FRAMEBUFFER, r.f);
-        if (l) gl.bindTexture(gl.TEXTURE_2D, b.layers[l - 1].t);
-        else gl.bindTexture(gl.TEXTURE_2D, null);
-        gl.uniform1i(u.uMode, l === 0 ? 0 : l < 3 ? 1 : dream ? 3 : 2);
-        for (let g = 0; g < blocks[l].o; g++) {
-          const x = (g % 4) * b.w;
-          const y = Math.floor(g / 4) * b.h;
-          gl.viewport(x, y, b.w, b.h);
-          gl.uniform2i(u.uOrg, x, y);
-          gl.uniform1i(u.uIdx, g);
-          gl.uniform4fv(u.uB, blocks[l].b.subarray(g * 4, g * 4 + 4));
-          gl.uniformMatrix4fv(u["uW[0]"], false, blocks[l].w[g]);
-          gl.drawArrays(gl.TRIANGLES, 0, 3);
-        }
-      }
-    }
-
-    Object.assign(M, {
-      face, sky, linkTex, links: PER * 3,
-      birth(photo) {
-        try {
-          worker = new Worker("js/mind.js");
-        } catch (e) {
-          return console.warn("[mind] no worker:", e);
-        }
-        worker.onerror = (e) => console.warn("[mind]", e.message);
-        worker.onmessage = ({ data }) => {
-          if (data.type === "born") {
-            waves = data.waves;
-            M.params = data.params;
-          } else if (data.type === "weights") {
-            pack(data);
-            pickLinks(data);
-            Object.assign(M, { alive: true, step: data.step, loss: data.loss, resting: data.resting, fresh: true });
-          } else if (data.type === "wounded") M.cut += data.hit;
-          else if (data.type === "probe") M.onprobe?.(data.fire);
-          M.listeners.forEach((f) => f(data.type));
-        };
-        worker.postMessage({ type: "born", photo, seed: M.seed, rest: small ? 20 : 2 });
-      },
-      hold(on) {
-        M.held = on && M.alive;
-        if (M.held) M.next = 0;
-      },
-      wound(force) {
-        if (!M.alive) return;
-        M.hurt = 1;
-        M.cut = M.resting || M.hurt < 0.1 ? 0 : M.cut;
-        worker.postMessage({ type: "wound", force });
-      },
-      awake(on) {
-        if (M.awakeNow === on || !worker) return;
-        M.awakeNow = on;
-        worker.postMessage({ type: "awake", awake: on });
-      },
-      probe(x, y) {
-        if (M.alive) worker.postMessage({ type: "probe", x, y });
-      },
-      // Runs the network on the GPU: the face when it has learned something, the sky every frame
-      frame(dt, s) {
-        if (!M.alive || !waves) return;
-        if (M.held) {
-          M.next -= dt;
-          if (M.next <= 0) {
-            M.next = 0.13;
-            M.wound(0.035);
-            boom(mouse.tx, mouse.ty, 0.2);
-          }
-        }
-        M.hurt *= Math.exp(-dt * 1.5);
-        gl.disable(gl.BLEND);
-        if ((M.fresh || M.hurt > 0.02) && (s.nr > 0 || s.a === L.portrait || s.b === L.portrait)) {
-          run(face, [0, 0, 1, 0], M.hurt * 0.9, false);
-          face.layers.forEach((r) => {
-            gl.bindTexture(gl.TEXTURE_2D, r.t);
-            gl.generateMipmap(gl.TEXTURE_2D);
-          });
-          M.fresh = false;
-        }
-        if (s.dr > 0.005 || s.sc > 0.01) run(sky, [Math.cos(time * 0.021) * 0.7, Math.sin(time * 0.017) * 0.7 + sy / vh / 40, 1.15, Math.sin(time * 0.013) * 0.9], 0.85, true);
-      },
-      // The portrait as this visitor's network sees it, on a card they can keep
-      keep() {
-        if (!M.alive) return;
-        const w = 860;
-        const h = Math.round((w * 702) / 646);
-        const big = bank(w, h);
-        run(big, [0, 0, 1, 0], 0, false);
-        const raw = hdr ? new Float32Array(w * h * 4) : new Uint8Array(w * h * 4);
-        gl.bindFramebuffer(gl.FRAMEBUFFER, big.out.f);
-        gl.readPixels(0, 0, w, h, gl.RGBA, hdr ? gl.FLOAT : gl.UNSIGNED_BYTE, raw);
-        [...big.layers, big.out].forEach((r) => (gl.deleteTexture(r.t), gl.deleteFramebuffer(r.f)));
-        const c = Object.assign(document.createElement("canvas"), { width: 1080, height: 1350 });
-        const x = c.getContext("2d");
-        const im = new ImageData(w, h);
-        for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
-          const a = ((h - 1 - j) * w + i) * 4;
-          const b = (j * w + i) * 4;
-          for (let k = 0; k < 3; k++) im.data[b + k] = raw[a + k] * (hdr ? 255 : 1) + [2, 8, 7][k];
-          im.data[b + 3] = 255;
-        }
-        const t = Object.assign(document.createElement("canvas"), { width: w, height: h });
-        t.getContext("2d").putImageData(im, 0, 0);
-        x.fillStyle = "#020807";
-        x.fillRect(0, 0, 1080, 1350);
-        x.drawImage(t, 110, 90);
-        x.fillStyle = "#ffb61a";
-        x.font = "800 76px Archivo, sans-serif";
-        x.fillText("Vince Aaron Genodipa", 110, 1140);
-        x.fillStyle = "#eef5f0";
-        x.font = "500 30px Archivo, sans-serif";
-        x.fillText(`As learned by network ${M.name}, ${M.step.toLocaleString("en")} steps after it was born.`, 110, 1194);
-        x.fillText(`${M.params.toLocaleString("en")} numbers. No two visits grow the same one.`, 110, 1238);
-        c.toBlob((b) => {
-          const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(b), download: `vince-by-network-${M.name}.png` });
-          a.click();
-          setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-        }, "image/png");
-      },
-    });
-    M.name = M.seed.toString(16).toUpperCase().padStart(6, "0");
-    return M;
-  })();
 
   /* The gates follow the real state of the pipeline demo in main.js */
   const G = { want: 0, at: 0, v: 0, open: [0, 0, 0], done: [false, false, false], wait: 0, sun: 0, glow: 0 };
@@ -991,7 +698,7 @@
       e.target.classList.add("is-in");
       io.unobserve(e.target);
     }), { rootMargin: "0px 0px -20% 0px" });
-    $$(".section__head, .contact__title, .role, .wins, .case, .case-row, .about__copy, .about__portrait, .contact__form, .faq, .sdlc").forEach((el) => {
+    $$(".section__head, .contact__title, .step, .role, .wins, .case, .case-row, .about__copy, .about__portrait, .contact__form, .faq, .sdlc").forEach((el) => {
       el.classList.add("rise");
       io.observe(el);
     });
@@ -1010,7 +717,7 @@
       };
       requestAnimationFrame(step);
     }), { threshold: 0.6 });
-    $$(".wins dd").forEach((el) => io2.observe(el));
+    $$(".wins dd, .proof dd").forEach((el) => io2.observe(el));
 
     // Light follows the pointer across glass
     addEventListener("pointermove", (e) => {
@@ -1025,63 +732,113 @@
     const hero = $(".hero");
     const stage = $(".hero__stage");
     const copy = $(".hero__copy");
-    const waiting = $(".waiting");
+    const picker = $(".picker");
     const beats = document.createElement("div");
     beats.className = "beats";
     beats.setAttribute("aria-hidden", "true");
-    beats.innerHTML = ["That wasn't a photo of me.", "It was <b data-params>6,484</b> numbers, learning my face.", "They knew nothing until you got here.", "I build AI that ships.", "And a person holds every gate."].map((t) => `<p>${t}</p>`).join("");
+    // Problems spiral into the black hole letter by letter; the other lines rush past the camera
+    const LINES = [
+      ["What's slowing you down?", 0.172],
+      ["Answers nobody can find.", 0.33, 1],
+      ["Work nobody should do by hand.", 0.449, 1],
+      ["An app that makes people wait.", 0.568, 1],
+      ["The problem <b>goes in.</b>", 0.6875],
+      ["The fix comes out.", 0.778],
+    ];
+    const letters = (t) => t.split(" ").map((w) => `<span class="w">${[...w].map((c) => `<i>${c}</i>`).join("")}</span>`).join(" ");
+    beats.innerHTML = LINES.map(([t, , eaten]) => `<p>${eaten ? letters(t) : t}</p>`).join("") + "<p></p>";
     stage.append(beats);
-    const BEATS = [...beats.children].map((el, i) => ({ el, at: [0.235, 0.36, 0.48, 0.66, 0.785][i] }));
-
-    // What the network is doing, next to the face it is learning
-    const panel = document.createElement("div");
-    panel.className = "mind";
-    panel.innerHTML = `
-      <p class="mind__state" role="status">Waking up</p>
-      <canvas width="440" height="96" aria-hidden="true"></canvas>
-      <p class="mind__facts"><span>Step <b data-step>0</b></span><span>Off by <b data-off>100%</b></span></p>
-      <p class="mind__help">A neural network is learning my face on your device, from zero. Hold my face to hurt it.</p>
-      <div class="mind__actions"><button type="button" data-hurt>Hurt it</button><button type="button" data-keep>Keep this one</button></div>`;
-    stage.append(panel);
-    const plot = $("canvas", panel).getContext("2d");
-    const state = $(".mind__state", panel);
-    const trace = [];
-    const tell = (t) => state.textContent !== t && (state.textContent = t);
-    const footNote = document.createElement("p");
-    footNote.className = "grown";
-    footNote.innerHTML = `<span></span> <button type="button" data-keep>Keep its portrait of me</button>`;
-    $(".footer__inner").before(footNote);
-    let painted = 0;
-    mind.listeners.push((type) => {
-      if (type === "born") $("[data-params]", beats).textContent = mind.params.toLocaleString("en");
-      if (type !== "weights") return;
-      const off = Math.sqrt(mind.loss);
-      trace.push(off);
-      if (trace.length > 440) trace.splice(0, trace.length - 440);
-      const now = performance.now();
-      if (now - painted < 90) return;
-      painted = now;
-      $("[data-step]", panel).textContent = mind.step.toLocaleString("en");
-      $("[data-off]", panel).textContent = `${(off * 100).toFixed(1)}%`;
-      tell(mind.hurt > 0.12 ? `You broke ${mind.cut.toLocaleString("en")} connections` : off > 0.075 && mind.cut ? "Healing" : off > 0.075 ? "Learning my face" : off > 0.045 ? "It knows me now" : mind.resting ? "It remembers me" : "Getting the details");
-      if (off < 0.05 && mind.hurt < 0.05) mind.cut = 0;
-      footNote.firstElementChild.textContent = `Network ${mind.name} was born when you arrived and learned my face in ${mind.step.toLocaleString("en")} steps. Nobody else will ever have it.`;
-      plot.clearRect(0, 0, 440, 96);
-      plot.beginPath();
-      trace.forEach((v, i) => {
-        const y = 92 - clamp((Math.log10(v) + 1.6) / 1.35) * 86;
-        i ? plot.lineTo(440 - trace.length + i, y) : plot.moveTo(440 - trace.length, y);
+    const BEATS = LINES.map(([, at, eaten], i) => ({ el: beats.children[i], at, eaten, chars: [], done: false }));
+    const mine = { el: beats.lastElementChild, at: 0.432, eaten: 1, chars: [], done: false }; // the visitor's own problem
+    const weigh = (b) => {
+      const w = b.el.offsetWidth / 2;
+      const h = b.el.offsetHeight / 2;
+      const far = Math.hypot(w, h) || 1;
+      b.chars = $$("i", b.el).map((el) => {
+        const x = el.offsetLeft + el.offsetWidth / 2 - w;
+        const y = el.offsetTop + el.offsetHeight / 2 - h;
+        return { el, x, y, d: Math.hypot(x, y) / far };
       });
-      plot.lineWidth = 3;
-      plot.strokeStyle = mind.hurt > 0.12 ? "#ff6a3d" : "#ffb61a";
-      plot.stroke();
-    });
-    $("[data-hurt]", panel).addEventListener("click", () => {
-      mind.wound(0.11);
-      const k = (FOV / CAM) * 0.5;
-      boom(((FACE.x * k) / asp) * 2 * (asp < 1 ? 0 : 1), 0.1, 1.1);
-    });
-    [panel, footNote].forEach((p) => $("[data-keep]", p).addEventListener("click", () => mind.keep()));
+    };
+    // t: -1 drifting in, 0 readable, 1 gone. Letters nearest the hole fall first.
+    const swallow = (b, t) => {
+      b.el.style.transform = "translate(-50%,-50%)";
+      b.el.style.opacity = 1;
+      b.chars.forEach(({ el, x, y, d }) => {
+        const inn = clamp((-t - 0.3) / 0.7);
+        const k = clamp((t - 0.22 - d * 0.3) / 0.46) ** 1.5;
+        const a = k * 3.4 - inn * 0.5;
+        const r = (1 - k) * (1 + inn * 0.9);
+        const X = (x * Math.cos(a) - y * Math.sin(a)) * r - x;
+        const Y = (x * Math.sin(a) + y * Math.cos(a)) * r - y;
+        el.style.transform = `translate(${X.toFixed(1)}px,${Y.toFixed(1)}px) rotate(${(a * 1.3).toFixed(3)}rad) scale(${((1 - k) * (1 + inn * 0.25)).toFixed(3)},${((1 - k) * (1 + k * 1.8 + inn * 0.25)).toFixed(3)})`;
+        el.style.opacity = clamp((1 - inn) ** 1.5 * (1 - k ** 4)).toFixed(3);
+      });
+      if (t > 0.86 && !b.done) {
+        boom(0, 0, 0.75);
+        flash = Math.max(flash, 0.12);
+      }
+      b.done = t > 0.86;
+    };
+
+    /* Pick a problem and it is yours that falls in. The flight ends at the fix for it.
+       Any scroll, tap or key hands control straight back. */
+    let trip = 0;
+    const land = () => {
+      cancelAnimationFrame(trip);
+      trip = 0;
+      root.style.scrollBehavior = "";
+      root.classList.remove("on-trip");
+    };
+    const dive = (link) => {
+      const goal = $(link.hash);
+      // Tall screens show the end of the panel, so its buttons are in view
+      const end = () => pageTop(goal) + (asp < 1 ? goal.offsetHeight - vh : (goal.offsetHeight - vh) / 2);
+      mine.el.innerHTML = letters(`${link.textContent.trim()}.`);
+      weigh(mine);
+      root.style.scrollBehavior = "auto";
+      root.classList.add("on-trip");
+      const from = scrollY / m.heroH;
+      const KEYS = [[0, from], [1.5, 0.347], [3.6, 0.472], [4.9, 0.898]];
+      const t0 = performance.now();
+      let through = false;
+      const step = (now) => {
+        const t = Math.max(0, now - t0) / 1000;
+        if (t < 4.9) {
+          const i = KEYS.findIndex(([at]) => at > t);
+          const [a, b] = [KEYS[i - 1], KEYS[i]];
+          const q = (t - a[0]) / (b[0] - a[0]);
+          scrollTo(0, m.heroH * lerp(a[1], b[1], i === 1 ? ease(q) : i === 3 ? q * q : q));
+        } else {
+          const q = clamp((t - 4.9) / 1.3);
+          const y = end() - (1 - q) ** 3 * vh * 0.8;
+          scrollTo(0, y);
+          if (!through) {
+            // Everything is white here, so nobody sees the jump
+            through = true;
+            sy = y;
+            veil = 1;
+            boom(0, 0, 1.2);
+          }
+          if (q >= 1) {
+            land();
+            history.replaceState(null, "", link.hash);
+            goal.tabIndex = -1;
+            goal.focus({ preventScroll: true });
+            return;
+          }
+        }
+        trip = requestAnimationFrame(step);
+      };
+      trip = requestAnimationFrame(step);
+    };
+    $$("a", picker).forEach((a) => a.addEventListener("click", (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || lost || scrollY > m.heroH * 0.3) return;
+      e.preventDefault();
+      land();
+      dive(a);
+    }));
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach((t) => addEventListener(t, () => trip && land(), { passive: true }));
 
     // Client sites on a ring you can spin
     const ring = $(".sites");
@@ -1140,6 +897,7 @@
     return {
       measure() {
         m.heroH = hero.offsetHeight - vh;
+        BEATS.forEach((b) => b.eaten && weigh(b));
         m.items = [...items, ...products].map((o) => ({ el: o.el, y: pageTop(o.box) + o.box.offsetHeight / 2 }));
         m.ring = [pageTop(ring), ring.offsetHeight];
         m.tl = [pageTop(timeline), timeline.offsetHeight];
@@ -1152,20 +910,24 @@
         bar?.style.setProperty("transform", `scaleX(${clamp(y / m.page)})`);
         const p = y / m.heroH; // 0 to 1 while the hero is pinned
         if (p < 1.2) {
-          const out = clamp(p / 0.13);
+          const out = clamp(p / 0.148);
           copy.style.transform = `perspective(900px) translate3d(${-out * 12}vw,0,${out * out * 620}px) rotateY(${out * 24}deg)`;
           copy.style.opacity = clamp(1 - out * 1.5);
           copy.style.visibility = out > 0.7 ? "hidden" : "";
           stage.style.setProperty("--shade", clamp(1 - out * 1.8));
-          panel.style.opacity = clamp(1 - out * 2.4);
-          panel.style.visibility = out > 0.4 ? "hidden" : "";
-          waiting.style.transform = `translateY(${clamp(out * 1.6) * 110}%)`;
-          waiting.style.visibility = out > 0.7 ? "hidden" : "";
-          BEATS.forEach(({ el, at }) => {
-            const t = (p - at) / 0.064; // -1 arriving, 0 readable, 1 past the camera
-            const on = t > -1 && t < 1;
+          picker.style.transform = `translateY(${clamp(out * 1.6) * 110}%)`;
+          picker.style.visibility = out > 0.7 ? "hidden" : "";
+          const tripping = root.classList.contains("on-trip");
+          [...BEATS, mine].forEach((b) => {
+            const { el, at, eaten } = b;
+            const t = (p - at) / (b === mine ? 0.097 : eaten ? 0.068 : at > 0.6 ? 0.05 : 0.064); // -1 arriving, 0 readable, 1 gone
+            const on = t > -1 && t < 1 && (b === mine ? tripping : !tripping || !eaten && at > 0.6);
             el.style.visibility = on ? "visible" : "hidden";
-            if (!on) return;
+            if (!on) {
+              if (t <= -1) b.done = false;
+              return;
+            }
+            if (eaten) return swallow(b, t);
             const z = t < 0 ? -1400 * t * t : 760 * t ** 3;
             el.style.transform = `translate3d(-50%,-50%,${z}px)`;
             el.style.opacity = clamp((1 - Math.abs(t)) * 2.4);
@@ -1229,6 +991,7 @@
   };
   const quad = () => gl.drawArrays(gl.TRIANGLES, 0, 3);
 
+  let lost = false;
   let sy = scrollY;
   let last = 0;
   let time = 0;
@@ -1236,7 +999,6 @@
   let warp = 0;
   let vel = 0;
   let intro = scrollY < innerHeight * 0.3 ? 0 : 1;
-  let portraitReady = false;
 
   function draw(dt) {
     const target2 = scrollY;
@@ -1250,17 +1012,17 @@
     const s = sample(sy);
     dom.frame(sy, vel, dt);
 
-    if (portraitReady && intro < 1) intro = Math.min(1, intro + dt / 2.2);
-    if (intro < 1 && s.a === L.portrait && s.m === 0) {
-      s.b = L.portrait;
-      s.a = L.swarm;
-      s.m = intro;
-      s.nr *= ease(clamp(intro * 1.2 - 0.2));
-      s.dr *= intro;
+    // The visit opens with loose dust falling into the shape of the black hole
+    if (intro < 1) {
+      intro = Math.min(1, intro + dt / 2.4);
+      if (s.a === L.disk && s.m === 0) {
+        s.a = L.dust;
+        s.b = L.disk;
+        s.m = intro;
+        s.bh *= ease(clamp(intro * 1.5 - 0.2));
+      }
     }
     const birth = intro < 1 ? Math.max(0, 1 - Math.abs(intro - 0.2) / 0.2) * 0.55 : 0;
-    mind.awake(sy < vh * 5.4 || mind.hurt > 0.01);
-    mind.frame(dt, s);
 
     mouse.x += (mouse.tx - mouse.x) * (1 - Math.exp(-dt * 5));
     mouse.y += (mouse.ty - mouse.y) * (1 - Math.exp(-dt * 5));
@@ -1270,6 +1032,7 @@
     const shockR = shock.t * 1.7;
     const shockA = shock.a * Math.exp(-shock.t * 2.1);
     flash *= Math.exp(-dt * 2.4);
+    veil = veil < 0.01 ? 0 : veil * Math.exp(-dt * 2.6);
 
     // Gates: a critically damped flight towards wherever the pipeline is
     const pull = 5;
@@ -1309,9 +1072,6 @@
     gl.uniform1f(bg.u.uYaw, sy / vh / 9 + mouse.x * 0.04);
     gl.uniform2f(bg.u.uOff, s.bx + mouse.x * 0.02, s.by + mouse.y * 0.02);
     gl.uniform1i(bg.u.uSteps, small ? 64 : quality < 0.8 ? 72 : 100);
-    gl.uniform1f(bg.u.uDr, mind.alive ? s.dr : 0);
-    bind(0, mind.sky.out.t);
-    gl.uniform1i(bg.u.uDream, 0);
     quad();
 
     into(sceneRT);
@@ -1323,32 +1083,6 @@
 
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-
-    if (s.nr > 0.01 && mind.alive) {
-      const place = (u) => {
-        gl.uniformMatrix4fv(u.uVP, false, vp);
-        gl.uniform1f(u.uFly, s.fl);
-        gl.uniform1f(u.uFz, s.fz);
-        gl.uniform1f(u.uT, time);
-        gl.uniform3f(u.uC, s.x, s.y + 0.27 * s.s, Math.min(s.s, 2.4) / 1.9);
-        gl.uniform1f(u.uEdge, asp < 1 ? -9 : 0.02);
-      };
-      gl.useProgram(links.p);
-      place(links.u);
-      bind(0, mind.linkTex.t);
-      gl.uniform1i(links.u.uLinks, 0);
-      gl.uniform1f(links.u.uTime, time);
-      gl.uniform1f(links.u.uAl, s.nr * (0.5 + s.fl * 0.7 + mind.hurt));
-      gl.drawArrays(gl.LINES, 0, mind.links * 24);
-      gl.useProgram(neurons.p);
-      place(neurons.u);
-      mind.face.layers.forEach((r, i) => {
-        bind(i, r.t);
-        gl.uniform1i(neurons.u[`uL${i}`], i);
-      });
-      gl.uniform1f(neurons.u.uAl, s.nr);
-      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, HID * 3);
-    }
 
     if (warp > 0.02 && s.hz < 0.6) {
       gl.useProgram(streak.p);
@@ -1365,12 +1099,9 @@
       bind(1, colTex.t, gl.TEXTURE_2D_ARRAY);
       gl.uniform1i(pt.u.uPos, 0);
       gl.uniform1i(pt.u.uCol, 1);
-      bind(2, mind.face.out.t);
-      gl.uniform1i(pt.u.uFace, 2);
-      gl.uniform1f(pt.u.uHurt, mind.hurt);
       gl.uniformMatrix4fv(pt.u.uVP, false, vp);
       const sway = Math.sin(time * 0.45) * s.sw;
-      gl.uniformMatrix4fv(pt.u.uM, false, model(s.gt ? ox : s.x, s.gt ? 0 : s.y, 0, s.gt ? 1 : s.s, s.rx, s.ry + sway + (s.a === L.portrait || s.b === L.portrait ? mouse.x * 0.13 : 0)));
+      gl.uniformMatrix4fv(pt.u.uM, false, model(s.gt ? ox : s.x, s.gt ? 0 : s.y, 0, s.gt ? 1 : s.s, s.rx, s.ry + sway));
       gl.uniform1i(pt.u.uA, s.a);
       gl.uniform1i(pt.u.uB, s.b);
       gl.uniform1i(pt.u.uSide, SIDE);
@@ -1381,7 +1112,7 @@
       gl.uniform1f(pt.u.uTurb, 0.8);
       gl.uniform1f(pt.u.uAsp, asp);
       gl.uniform2f(pt.u.uMouse, mouse.sx, mouse.sy);
-      gl.uniform1f(pt.u.uMouseF, mouse.f * (s.a === L.portrait ? 0.1 : 1));
+      gl.uniform1f(pt.u.uMouseF, mouse.f);
       gl.uniform2f(pt.u.uShockO, shock.x, shock.y);
       gl.uniform1f(pt.u.uShock, shockR);
       gl.uniform1f(pt.u.uShockA, shockA);
@@ -1446,7 +1177,7 @@
     gl.uniform1i(post.u.uTex, 0);
     gl.uniform1i(post.u.uBloom, 1);
     gl.uniform1f(post.u.uCh, clamp(warp * 0.009 + Math.abs(vel) * 0.002 + shockA * 0.006, 0.0012, 0.022));
-    gl.uniform1f(post.u.uWhite, s.wh);
+    gl.uniform1f(post.u.uWhite, Math.max(s.wh, veil));
     gl.uniform1f(post.u.uFlash, Math.max(flash, birth));
     gl.uniform1f(post.u.uT, time);
     gl.uniform1f(post.u.uAsp, asp);
@@ -1464,8 +1195,6 @@
       gl.useProgram(screen.p);
       gl.uniformMatrix4fv(screen.u.uVP, false, vp);
       gl.uniform1i(screen.u.uTex, 0);
-      bind(1, mind.sky.out.t);
-      gl.uniform1i(screen.u.uDream, 1);
       gl.uniform2f(screen.u.uMouse, mouse.x, mouse.y);
       gl.uniform1f(screen.u.uShift, clamp(vel * 0.004, -0.012, 0.012));
       gl.uniform1f(screen.u.uBend, clamp(vel * 0.22, -0.6, 0.6));
@@ -1486,11 +1215,13 @@
       const f = p - Math.round(p);
       p = Math.round(p) + Math.sign(f) * (Math.abs(f) * 2) ** 2.2 / 2;
       screenTex
-        .map((x, i) => ({ x, d: i - p }))
+        .map((x, i) => ({ x, i, d: i - p }))
         .filter((o) => o.x.ready && Math.abs(o.d) < 2.4)
         .sort((a, b) => Math.abs(b.d) - Math.abs(a.d))
-        .forEach(({ x, d }) => {
+        .forEach(({ x, i, d }) => {
           const a = d * 0.95;
+          // On a phone the words sit right below the screen, so both move together
+          const y = tall ? 1.15 + ((c - screenY[i]) / vh) * ((2 * CAM) / FOV) : 0.05 - d * 1.35;
           const rad = tall ? 2.2 : 3.4;
           const fade = (tall ? clamp(1.3 - Math.abs(d) * 2) : clamp((2.4 - Math.abs(d)) / 1.2)) * s.sc;
           bind(0, x.t);
@@ -1498,7 +1229,7 @@
           gl.uniform1f(screen.u.uOn, clamp(1 - Math.abs(d) * 1.3));
           const cx = tall ? 0 : -1.5 * clamp(asp / 1.6, 0.75, 1.15);
           const size = tall ? Math.min(0.74, asp * 1.34) : clamp(asp * 0.8, 0.8, 1.4);
-          gl.uniformMatrix4fv(screen.u.uM, false, model(cx - Math.abs(Math.sin(a)) * (tall ? 0.5 : 1.7), (tall ? 1.15 : 0.05) - d * (tall ? 1.5 : 1.35), (Math.cos(a) - 1) * rad, size, 0.02 - mouse.y * 0.05, (tall ? 0 : 0.2) + a * 0.85 + mouse.x * 0.08, -0.02 + d * 0.06));
+          gl.uniformMatrix4fv(screen.u.uM, false, model(cx - Math.abs(Math.sin(a)) * (tall ? 0.5 : 1.7), y, (Math.cos(a) - 1) * rad, size, 0.02 - mouse.y * 0.05, (tall ? 0 : 0.2) + a * 0.85 + mouse.x * 0.08, -0.02 + d * 0.06));
           gl.drawArrays(gl.TRIANGLES, 0, 28 * 14 * 6);
         });
     }
@@ -1508,7 +1239,6 @@
   let slow = 0;
   let seen = 0;
   let frameId = 0;
-  let lost = false;
   function loop(t) {
     frameId = requestAnimationFrame(loop);
     const raw = (t - last) / 1000;
@@ -1538,9 +1268,8 @@
     cancelAnimationFrame(frameId);
     root.classList.remove("fx", "fx-ready");
     canvas.remove();
-    $$(".hero__copy, .waiting, .problem a, .product__body").forEach((el) => el.removeAttribute("style"));
-    $$(".beats, .mind, .grown").forEach((el) => el.remove());
-    mind.awake(false);
+    $$(".hero__copy, .picker, .problem__body, .product__body").forEach((el) => el.removeAttribute("style"));
+    $$(".beats").forEach((el) => el.remove());
     lost = true;
     dispatchEvent(new Event("fx-lost"));
   });
@@ -1557,34 +1286,11 @@
   });
   new ResizeObserver(() => vw && measure()).observe(document.body);
 
-  // On a tall screen the gate sits above the console, so the hero button lands with both in view
-  $("[data-approve-first]")?.addEventListener("click", (e) => {
-    if (asp >= 1) return;
-    e.preventDefault();
-    scrollTo({ top: pageTop($(".sdlc")) - vh * 0.5, behavior: "smooth" });
-  });
-
   resize();
-  const born = () => {
-    portraitReady = true;
-    root.classList.add("fx-ready");
-  };
-  loadImage("assets/portrait-front.webp").then((im) => {
-    // The lesson: a small copy of the photo goes to the worker, and nowhere else
-    const w = 323;
-    const h = 351;
-    const data = pixels(w, h, (x) => x.drawImage(im, 0, 0, w, h));
-    makePortrait(646, 702);
-    mind.birth({ w, h, data });
-    born();
-  }).catch((e) => {
-    console.warn("[cosmos] portrait unavailable:", e);
-    writeLayer(L.portrait, SHAPES[L.gates]);
-    born();
-  });
   makeName();
   document.fonts.load("800 100px Archivo", "VINCE").then(makeName, () => {});
   start();
+  root.classList.add("fx-ready");
   // For the console: __cosmos.at shows the values the flight is using right now
-  window.__cosmos = { G, mind, boom, mouse, get quality() { return quality; }, get at() { return sample(sy); } };
+  window.__cosmos = { G, boom, mouse, get quality() { return quality; }, get at() { return sample(sy); } };
 })();

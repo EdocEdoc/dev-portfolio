@@ -33,6 +33,8 @@
     [/mak\w* (things|stuff|it|facts|answers) up|made[- ]up|\blying?\b|\blies\b/g, " hallucinate "],
     [/get in touch|reach out/g, " contact "],
     [/how much|how expensive/g, " price "],
+    [/what happens( next| after.*| when.*)?|next steps?|how (does|do|would) (it|this|you|we) (all )?(work|start|begin)( together)?|your process/g, " reply approach business day "],
+    [/how (fast|quick\w*|soon|long)( will| do| can| until| before)? you (to )?(reply|respond|answer|get back)|response time/g, " reply usually business day "],
     [/iphones?|ipads?/g, " ios "],
     [/-led\b/g, " "],
   ];
@@ -52,15 +54,15 @@
   let avg = 1;
   const read = () => {
     passages = [];
-    const PARTS = ".hero__lead, .section__lead, .pipeline__foot p, .problem p, .case__text p, .case-row p:not(:has(a)), .product__body p, .facts li, .role li, .wins > div, .about__copy > p, .about__list > div, .contact__copy > p, .contact__mail, .faq details, .site";
+    const PARTS = ".hero__lead, .section__lead, .pipeline__foot p, .proof > div, .problem__body > p:not(.problem__proof), .gets li, .problem__proof, .step p, .case__text p, .case-row p:not(:has(a)), .product__body p, .facts li, .role li, .wins > div, .about__copy > p, .about__list > div, .contact__copy > p, .contact__mail, .faq details, .site";
     $$(PARTS).forEach((el) => {
       const box = el.closest("section");
-      const near = el.closest("details, .problem, .case, .case-row, .product, .small-product, .role, .site");
+      const near = el.closest("details, .problem, .step, .case, .case-row, .product, .small-product, .role, .site");
       const title = near && $("h3, summary, b", near);
       const area = box && $("h1, h2", box);
       let text = said(el);
       if (el.matches("details")) text = said($("p", el));
-      if (el.matches(".wins > div")) text = `${said($("dd", el))} ${said($("dt", el))}`;
+      if (el.matches(".wins > div, .proof > div")) text = `${said($("dd", el))} ${said($("dt", el))}`;
       if (el.matches(".about__list > div")) text = `${said($("dt", el))}: ${said($("dd", el))}`;
       if (el.matches(".site")) text = `${said($("b", el))}: ${said($("small", el))}`;
       const from = title ? said(title) : area ? said(area) : "Introduction";
@@ -85,6 +87,10 @@
     words(question).forEach((t) => asked.set(t, 1));
     raw.forEach((w) => ALSO[w]?.split(" ").forEach((x) => words(x).forEach((t) => asked.has(t) || asked.set(t, 0.55))));
     if (!asked.size) return [];
+    // One shared word out of several is a coincidence, not an answer
+    const direct = [...asked].filter(([, w]) => w === 1).map(([t]) => t);
+    const linked = raw.some((w) => ALSO[w]);
+    const enough = (p) => linked || direct.filter((t) => p.tf.has(t)).length / direct.length > 0.34;
     return passages
       .map((p) => {
         let score = 0;
@@ -96,7 +102,7 @@
         });
         return { ...p, score };
       })
-      .filter((p) => p.score > 2.4)
+      .filter((p) => p.score > 2.4 && enough(p))
       .sort((a, b) => b.score - a.score)
       .filter((p, i, all) => all.findIndex((q) => q.text === p.text) === i)
       .filter((p, i, all) => p.score > all[0].score * 0.58)
@@ -128,10 +134,26 @@
   dock.setAttribute("role", "region");
   dock.setAttribute("aria-label", "Page tools");
   dock.innerHTML = `
+    <a href="#contact" data-fix><span>Tell me your problem</span></a>
     <button type="button" data-ask><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg><span>Ask this page</span></button>
     <button type="button" data-auto aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5v13l11-6.5z"/></svg><span>Autopilot</span></button>
     <button type="button" data-listen aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4M7 4.5v11M11 7v6M15 3v14"/></svg><span>Listen</span></button>`;
   document.body.append(dock);
+  // The main button follows the reader: beside a problem, it offers to fix that one
+  const fix = $("[data-fix]", dock);
+  const FIXES = { answers: "Fix my search", manual: "Fix our manual work", slow: "Fix my slow app", mobile: "Build my app", website: "Fix my website", trust: "Fix our AI process" };
+  const here = new IntersectionObserver((es) => es.forEach((e) => {
+    const key = e.target.dataset.problem;
+    if (e.isIntersecting) {
+      fix.dataset.pick = key;
+      fix.firstElementChild.textContent = FIXES[key];
+    } else if (fix.dataset.pick === key) {
+      delete fix.dataset.pick;
+      fix.firstElementChild.textContent = "Tell me your problem";
+    }
+  }), { rootMargin: "-50% 0px -50% 0px" });
+  $$("[data-problem]").forEach((el) => here.observe(el));
+  new IntersectionObserver(([e]) => (fix.hidden = e.isIntersecting)).observe($("#contact"));
   const plainDock = () => $$("[data-auto], [data-listen]", dock).forEach((b) => b.remove());
   if (!fx()) plainDock();
   addEventListener("fx-lost", () => {
@@ -259,18 +281,16 @@
   ["wheel", "touchstart", "keydown", "mousedown"].forEach((t) => addEventListener(t, (e) => auto && !e.target.closest?.("[data-auto]") && stopAuto(), { passive: true }));
 
   /* ================================================================ Listen
-     Eight neurons of the network's last layer each hold one note. How strongly a neuron
-     fires at the pointer's place in the picture sets how loud its note is. */
+     Eight notes swell and fade like slow tides. The pointer and the place on the page
+     decide which ones are loudest, and scrolling fast opens the sound up. */
   const listenBtn = $("[data-listen]", dock);
   let audio = null;
   const listen = () => {
-    const mind = window.__cosmos?.mind;
-    if (!mind) return;
+    if (!window.__cosmos) return;
     if (audio) {
       const a = audio;
       audio = null;
       clearInterval(a.timer);
-      mind.onprobe = null;
       a.master.gain.setTargetAtTime(0, a.ctx.currentTime, 0.25);
       setTimeout(() => a.ctx.close(), 1200);
       listenBtn.setAttribute("aria-pressed", "false");
@@ -309,19 +329,17 @@
       return g;
     });
     let was = scrollY;
-    mind.onprobe = (fire) => {
-      if (!audio) return;
-      const speed = Math.min(1, Math.abs(scrollY - was) / innerHeight / 0.25);
-      was = scrollY;
-      tone.frequency.setTargetAtTime(700 + speed * 2600 + mind.hurt * 2400, ctx.currentTime, 0.2);
-      fire.forEach((v, i) => {
-        notes[i].gain.setTargetAtTime(Math.max(0, v) ** 2 * (i < 2 ? 0.34 : 0.2), ctx.currentTime, 0.28);
-      });
-    };
     const timer = setInterval(() => {
       const t = performance.now() / 1000;
       const m = window.__cosmos.mouse;
-      mind.probe(m.tx * 0.8 + Math.sin(t * 0.13) * 0.3 + mind.hurt * Math.random(), -m.ty * 0.8 + Math.sin(t * 0.09 + scrollY / innerHeight) * 0.6);
+      const depth = scrollY / innerHeight;
+      const speed = Math.min(1, Math.abs(scrollY - was) / innerHeight / 0.25);
+      was = scrollY;
+      tone.frequency.setTargetAtTime(700 + speed * 2600, ctx.currentTime, 0.2);
+      notes.forEach((g, i) => {
+        const v = Math.sin(t * (0.13 + i * 0.041) + i * 1.9 + m.tx * 1.4 - m.ty * (0.4 + i * 0.15) + depth * (0.35 + i * 0.11));
+        g.gain.setTargetAtTime(Math.max(0, v) ** 2 * (i < 2 ? 0.34 : 0.2), ctx.currentTime, 0.28);
+      });
     }, 120);
     audio = { ctx, master, timer };
     listenBtn.setAttribute("aria-pressed", "true");

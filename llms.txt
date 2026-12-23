@@ -8,12 +8,23 @@ Availability: open to AI, mobile and web engagements (freelance, contract or ful
 
 ## Problems Vince solves
 
+Each one is on the home page with what you get and where it has already been done: https://edocedoc.github.io/dev-portfolio/#solutions
+
 - **Ungoverned AI-assisted development**: designs spec-driven AI SDLCs where a ticket becomes a requirements spec, ADRs, threat models, tested code and evidence-backed QC, with human approval gates. Release is blocked until every artifact exists.
 - **Users can't find answers in first-party content**: semantic search and grounded AI assistants that answer only from the organization's own data and cite every point.
 - **Workflows that need babysitting**: agent orchestration with role-based agent swarms, routines and self-auditing, self-repairing pipelines.
 - **One product on iOS, Android and web**: React Native, React, Xamarin and .NET delivery through App Store and Google Play release.
 - **Slow apps that lose users**: performance work (70% faster load time) and analytics-driven product decisions.
 - **Websites that don't convert**: fast, search-ready sites and lead capture.
+
+## How working together goes
+
+1. You tell Vince what is wrong, in plain words. No spec needed.
+2. Vince replies with an approach, usually within one business day.
+3. Vince builds the smallest thing that fixes it. You approve the important decisions first.
+4. The result is measured, documented and handed over.
+
+There is no price list, because the cost depends on the size of the problem. Start here: https://edocedoc.github.io/dev-portfolio/#contact
 
 ## Enterprise AI case studies (previous company: a healthcare information publisher in Asia-Pacific; name withheld)
 
